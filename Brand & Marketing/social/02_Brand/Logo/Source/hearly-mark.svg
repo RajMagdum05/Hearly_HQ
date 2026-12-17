@@ -1,0 +1,12 @@
+<!-- Hearly "Signal H" mark, copied from the app's HearlyTheme.xaml (24-unit grid). Lime #C5F04A, outer bars at 45% opacity. Transparent background: use on dark backgrounds only. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="512" height="512">
+  <g fill="#C5F04A">
+    <g opacity="0.45">
+      <rect x="2.8" y="9.9" width="2.4" height="4.2" rx="1.2"/>
+      <rect x="18.8" y="9.9" width="2.4" height="4.2" rx="1.2"/>
+    </g>
+    <rect x="6.7" y="5.7" width="2.6" height="12.6" rx="1.3"/>
+    <rect x="10.8" y="9.4" width="2.4" height="5.2" rx="1.2"/>
+    <rect x="14.7" y="5.7" width="2.6" height="12.6" rx="1.3"/>
+  </g>
+</svg>

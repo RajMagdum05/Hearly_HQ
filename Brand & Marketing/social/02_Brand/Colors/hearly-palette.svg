@@ -1,0 +1,52 @@
+<!-- Hearly color sheet. Values copied from the app's theme file (HearlyTheme.xaml). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" font-family="Segoe UI Variable Text, Segoe UI, sans-serif">
+  <rect width="1080" height="1080" fill="#0B0D0C"/>
+  <text x="72" y="110" fill="#F2F4F1" font-size="44" font-weight="600" font-family="Segoe UI Variable Display, Segoe UI, sans-serif">Hearly colors</text>
+  <text x="72" y="152" fill="#A6ADA8" font-size="22">From the app's theme. Dark first, lime as the one accent.</text>
+
+  <!-- Row 1: core -->
+  <rect x="72" y="200" width="290" height="220" rx="18" fill="#C5F04A"/>
+  <text x="96" y="370" fill="#10140A" font-size="26" font-weight="600">Accent lime</text>
+  <text x="96" y="400" fill="#10140A" font-size="20">#C5F04A</text>
+
+  <rect x="395" y="200" width="290" height="220" rx="18" fill="#0B0D0C" stroke="#343B37" stroke-width="2"/>
+  <text x="419" y="370" fill="#F2F4F1" font-size="26" font-weight="600">Background</text>
+  <text x="419" y="400" fill="#A6ADA8" font-size="20">#0B0D0C</text>
+
+  <rect x="718" y="200" width="290" height="220" rx="18" fill="#F2F4F1"/>
+  <text x="742" y="370" fill="#0B0D0C" font-size="26" font-weight="600">Text primary</text>
+  <text x="742" y="400" fill="#343B37" font-size="20">#F2F4F1</text>
+
+  <!-- Row 2: surfaces + secondary text -->
+  <rect x="72" y="460" width="215" height="180" rx="16" fill="#1C201F"/>
+  <text x="92" y="595" fill="#F2F4F1" font-size="22" font-weight="600">Raised</text>
+  <text x="92" y="622" fill="#A6ADA8" font-size="18">#1C201F</text>
+
+  <rect x="313" y="460" width="215" height="180" rx="16" fill="#242927"/>
+  <text x="333" y="595" fill="#F2F4F1" font-size="22" font-weight="600">Hover</text>
+  <text x="333" y="622" fill="#A6ADA8" font-size="18">#242927</text>
+
+  <rect x="554" y="460" width="215" height="180" rx="16" fill="#A6ADA8"/>
+  <text x="574" y="595" fill="#0B0D0C" font-size="22" font-weight="600">Text 2nd</text>
+  <text x="574" y="622" fill="#1C201F" font-size="18">#A6ADA8</text>
+
+  <rect x="795" y="460" width="213" height="180" rx="16" fill="#6E756F"/>
+  <text x="815" y="595" fill="#0B0D0C" font-size="22" font-weight="600">Text 3rd</text>
+  <text x="815" y="622" fill="#1C201F" font-size="18">#6E756F</text>
+
+  <!-- Row 3: state colors -->
+  <rect x="72" y="680" width="290" height="180" rx="16" fill="#FFB23E"/>
+  <text x="96" y="815" fill="#10140A" font-size="22" font-weight="600">Capture amber</text>
+  <text x="96" y="842" fill="#10140A" font-size="18">#FFB23E  (state, sparingly)</text>
+
+  <rect x="395" y="680" width="290" height="180" rx="16" fill="#FF6A5C"/>
+  <text x="419" y="815" fill="#10140A" font-size="22" font-weight="600">Danger</text>
+  <text x="419" y="842" fill="#10140A" font-size="18">#FF6A5C  (errors only)</text>
+
+  <rect x="718" y="680" width="290" height="180" rx="16" fill="#D2F56C"/>
+  <text x="742" y="815" fill="#10140A" font-size="22" font-weight="600">Accent hover</text>
+  <text x="742" y="842" fill="#10140A" font-size="18">#D2F56C</text>
+
+  <text x="72" y="940" fill="#A6ADA8" font-size="20">Text on lime: #10140A.  Lime is for the mark, one highlight, or a call to action, not big fills.</text>
+  <text x="72" y="972" fill="#6E756F" font-size="18">A palette for light backgrounds is not set yet.</text>
+</svg>

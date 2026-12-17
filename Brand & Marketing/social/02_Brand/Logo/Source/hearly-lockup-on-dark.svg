@@ -1,0 +1,15 @@
+<!-- Mark + "Hearly" wordmark, as the app shows it. Text uses Segoe UI Variable Display SemiBold (built into Windows 11).
+     If the font is missing on another computer the word falls back to another font: export to PNG on a Windows 11 PC, or outline the text in a design tool. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="1200" height="360">
+  <rect width="400" height="120" fill="#0B0D0C"/>
+  <g transform="translate(36 24) scale(3)" fill="#C5F04A">
+    <g opacity="0.45">
+      <rect x="2.8" y="9.9" width="2.4" height="4.2" rx="1.2"/>
+      <rect x="18.8" y="9.9" width="2.4" height="4.2" rx="1.2"/>
+    </g>
+    <rect x="6.7" y="5.7" width="2.6" height="12.6" rx="1.3"/>
+    <rect x="10.8" y="9.4" width="2.4" height="5.2" rx="1.2"/>
+    <rect x="14.7" y="5.7" width="2.6" height="12.6" rx="1.3"/>
+  </g>
+  <text x="122" y="78" fill="#F2F4F1" font-family="Segoe UI Variable Display, Segoe UI, sans-serif" font-weight="600" font-size="52">Hearly</text>
+</svg>
