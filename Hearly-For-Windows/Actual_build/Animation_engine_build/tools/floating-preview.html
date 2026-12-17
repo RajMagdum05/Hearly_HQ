@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hearly floating notepad preview</title>
+  <link rel="stylesheet" href="fonts.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #191b20; color: #f5f3ef; font: 15px system-ui, sans-serif; }
+    main { max-width: 1600px; margin: auto; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px; }
+    button, select { padding: 7px 12px; font: inherit; border: 0; border-radius: 6px; cursor: pointer; }
+    input { flex: 1; min-width: 100px; }
+    output { font-variant-numeric: tabular-nums; }
+    #stage { position: relative; aspect-ratio: 1600 / 828; isolation: isolate; background: #24272d; overflow: hidden; }
+    #source { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+    #source-text { margin: 0; position: absolute; left: 6%; top: 13%; font: 500 clamp(12px, 2.3vw, 34px)/1.6 monospace; white-space: pre-wrap; }
+    #overlay { position: absolute; width: 100%; height: 100%; inset: 0; pointer-events: none; }
+    #pad-handle { pointer-events: all; cursor: grab; touch-action: none; }
+    #pad-handle:active { cursor: grabbing; }
+    #caption { margin: 0; min-height: 3em; padding: 10px 14px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Playback">
+      <select id="pick" aria-label="Lesson"></select>
+      <button id="play" type="button">Play</button>
+      <button id="restart" type="button">Restart</button>
+      <input id="scrub" type="range" min="0" value="0" step="0.01" aria-label="Timeline">
+      <output id="time" for="scrub">0.0 s</output>
+    </nav>
+    <div id="stage">
+      <img id="source" alt="Source screenshot">
+      <pre id="source-text"></pre>
+      <svg id="overlay" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 828" aria-label="Floating notepad and teaching pointer"></svg>
+    </div>
+    <p id="caption"></p>
+    <audio id="narration" preload="auto"></audio>
+  </main>
+  <script src="engine.js"></script>
+  <script src="floating-runs.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const svg = $('overlay');
+    const engine = new Hearly.Engine(svg);
+    const runs = window.FLOATING_RUNS;
+    const narration = $('narration');
+    let playing = false, frame = 0, started = 0, position = 0, duration = 0, appearance = 0, intro = 0, captions = [];
+    let pad, drag, padX = 1210, padY = 64, stageHeight = 828;
+    const padScale = 0.72;
+    const fonts = Promise.all(['400 26px Kalam', '700 26px Kalam', '600 30px Caveat'].map(font => document.fonts.load(font)));
+
+    function placePad(x, y) {
+      padX = Math.max(10, Math.min(1230, x));
+      padY = Math.max(10, Math.min(stageHeight - 514, y));
+      pad.setAttribute('transform', `translate(${padX} ${padY}) scale(${padScale}) translate(-1070 -30)`);
+    }
+
+    function attachPadHandle() {
+      const handle = document.createElementNS(svg.namespaceURI, 'rect');
+      const attributes = { id: 'pad-handle', x: 1072, y: 30, width: 496, height: 55, fill: 'transparent', tabindex: 0, 'aria-label': 'Move the notepad with arrow keys or by dragging' };
+      for (const [name, value] of Object.entries(attributes)) handle.setAttribute(name, value);
+      pad.append(handle);
+      handle.addEventListener('pointerdown', event => {
+        if (event.button !== 0) return;
+        handle.setPointerCapture(event.pointerId);
+        drag = { x: event.clientX, y: event.clientY, padX, padY };
+      });
+      handle.addEventListener('pointermove', event => {
+        if (!drag) return;
+        const scale = 1600 / svg.getBoundingClientRect().width;
+        placePad(drag.padX + (event.clientX - drag.x) * scale, drag.padY + (event.clientY - drag.y) * scale);
+      });
+      handle.addEventListener('lostpointercapture', () => { drag = null; });
+      handle.addEventListener('keydown', event => {
+        const delta = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[event.key];
+        if (!delta) return;
+        event.preventDefault();
+        placePad(padX + delta[0], padY + delta[1]);
+      });
+    }
+
+    function draw(t) {
+      position = Math.min(duration, Math.max(0, t));
+      engine.render(position);
+      $('scrub').value = position;
+      $('time').value = `${position.toFixed(1)} / ${duration.toFixed(1)} s`;
+      pad.style.visibility = position >= appearance ? 'visible' : 'hidden';
+      const line = captions.findLast(entry => entry.t <= position);
+      $('caption').textContent = line?.what.slice(5) ?? '';
+    }
+
+    function pause() {
+      playing = false;
+      cancelAnimationFrame(frame);
+      narration.pause();
+      $('play').textContent = 'Play';
+    }
+
+    function play() {
+      if (position >= duration) draw(intro);
+      playing = true;
+      started = performance.now() - position * 1000;
+      if (narration.hasAttribute('src')) {
+        narration.currentTime = position;
+        narration.play().catch(() => {});
+      }
+      $('play').textContent = 'Pause';
+      const tick = now => {
+        draw((now - started) / 1000);
+        if (position >= duration) pause();
+        if (playing) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    }
+
+    async function load(index) {
+      pause();
+      await fonts;
+      const run = runs[index];
+      if (run.narration) narration.src = run.narration;
+      else narration.removeAttribute('src');
+      stageHeight = run.stageHeight ?? 828;
+      $('stage').style.aspectRatio = `1600 / ${stageHeight}`;
+      $('pick').value = index;
+      $('source').hidden = !run.sourceImage;
+      if (run.sourceImage) $('source').src = run.sourceImage;
+      else $('source').removeAttribute('src');
+      $('source-text').textContent = run.sourceText ?? '';
+      const info = engine.load(run);
+      // Keep the renderer's animated groups and definitions. The host owns the source behind them.
+      for (const child of [...svg.children]) {
+        if (child.localName === 'defs' || ['pad', 'ann', 'ptr', 'dock', 'measure'].includes(child.id)) continue;
+        child.remove();
+      }
+      $('dock').setAttribute('visibility', 'hidden');
+      svg.setAttribute('viewBox', `0 0 1600 ${stageHeight}`);
+      pad = $('pad');
+      placePad(run.padPosition?.x ?? padX, run.padPosition?.y ?? padY);
+      attachPadHandle();
+      duration = info.T;
+      appearance = info.timeline.find(entry => entry.what.startsWith('turn '))?.t ?? 0;
+      intro = info.timeline.find(entry => entry.what === `turn ${run.startTurn}`)?.t ?? (run.skipWait ? appearance : 0);
+      captions = info.timeline.filter(entry => entry.what.startsWith('say: '));
+      $('scrub').max = duration;
+      draw(intro);
+      return info;
+    }
+
+    runs.forEach((run, index) => $('pick').append(new Option(run.name, index)));
+    $('pick').addEventListener('change', () => load(Number($('pick').value)));
+    $('play').addEventListener('click', () => playing ? pause() : play());
+    $('restart').addEventListener('click', () => { pause(); draw(intro); play(); });
+    $('scrub').addEventListener('input', event => { pause(); draw(Number(event.target.value)); });
+    window.floatingPreview = { load, seek(t) { pause(); draw(t); } };
+    load(0);
+  </script>
+</body>
+</html>

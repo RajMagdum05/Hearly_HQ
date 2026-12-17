@@ -1,0 +1,133 @@
+{
+ "model": "gpt-6-sol (extended prompt)",
+ "case": "scene-8",
+ "turns": [
+  {
+   "question": "What do I need to remember from this meeting?",
+   "input": "Mode: voice\nQuestion: What do I need to remember from this meeting?\nThe call (14:03 to 14:31) has ended. The user is Sam.\nTranscript t1 (14:06, Leo): \"Let's ship invitations and export on Friday.\"\nTranscript t2 (14:09, Asha): \"Invitations go Friday. Export waits until QA signs off.\"\nTranscript t3 (14:14, Sam): \"What format do the release notes use this time?\"\nTranscript t4 (14:15, Mira): \"I'll write the release notes.\"\nTranscript t5 (14:18, Leo): \"I'll update the invitation email copy by Thursday.\"\nTranscript t6 (14:20, Asha): \"Someone should check with QA about export.\"\nTranscript t7 (14:21, Priya): \"Moving on, the login timeout bug.\" (discussion only, no decision)\nScreenshot and live targets: none. Notepad: empty.",
+   "ms": 10221,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "Meeting takeaways",
+    "beats": [
+     {
+      "id": "b1",
+      "evidence": [
+       "t2"
+      ],
+      "segments": [
+       {
+        "say": "Remember: invitations go out Friday, while export waits for QA sign-off.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "invitations",
+          "kind": "label",
+          "content": "Invitations → Friday",
+          "role": "good"
+         },
+         {
+          "op": "show",
+          "id": "export",
+          "kind": "label",
+          "content": "Export → after QA sign-off",
+          "below": "invitations",
+          "role": "note"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "evidence": [
+       "t4",
+       "t5"
+      ],
+      "segments": [
+       {
+        "say": "Mira will write the release notes, and Leo will update the invitation email copy by Thursday.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "owners",
+          "kind": "list",
+          "content": [
+           "Mira → release notes",
+           "Leo → email copy by Thursday"
+          ],
+          "below": "export"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "b3",
+      "evidence": [
+       "t3",
+       "t4",
+       "t6",
+       "t7"
+      ],
+      "segments": [
+       {
+        "say": "The release-notes format and who will check with QA were not settled; the login timeout bug had no decision.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "open",
+          "kind": "list",
+          "content": [
+           "Release-notes format: unanswered",
+           "QA follow-up owner: unassigned",
+           "Login timeout bug: no decision"
+          ],
+          "below": "owners",
+          "role": "note"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"Meeting takeaways\",\"beats\":[{\"id\":\"b1\",\"evidence\":[\"t2\"],\"segments\":[{\"say\":\"Remember: invitations go out Friday, while export waits for QA sign-off.\",\"actions\":[{\"op\":\"show\",\"id\":\"invitations\",\"kind\":\"label\",\"content\":\"Invitations → Friday\",\"role\":\"good\"},{\"op\":\"show\",\"id\":\"export\",\"kind\":\"label\",\"content\":\"Export → after QA sign-off\",\"below\":\"invitations\",\"role\":\"note\"}]}]},{\"id\":\"b2\",\"evidence\":[\"t4\",\"t5\"],\"segments\":[{\"say\":\"Mira will write the release notes, and Leo will update the invitation email copy by Thursday.\",\"actions\":[{\"op\":\"show\",\"id\":\"owners\",\"kind\":\"list\",\"content\":[\"Mira → release notes\",\"Leo → email copy by Thursday\"],\"below\":\"export\"}]}]},{\"id\":\"b3\",\"evidence\":[\"t3\",\"t4\",\"t6\",\"t7\"],\"segments\":[{\"say\":\"The release-notes format and who will check with QA were not settled; the login timeout bug had no decision.\",\"actions\":[{\"op\":\"show\",\"id\":\"open\",\"kind\":\"list\",\"content\":[\"Release-notes format: unanswered\",\"QA follow-up owner: unassigned\",\"Login timeout bug: no decision\"],\"below\":\"owners\",\"role\":\"note\"}]}]}]}"
+  },
+  {
+   "question": "Wait, did I say I'd do the release notes?",
+   "input": "Mode: voice\nQuestion: Wait, did I say I'd do the release notes?\nNo live targets.",
+   "ms": 6618,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "Release notes owner",
+    "beats": [
+     {
+      "id": "b4",
+      "evidence": [
+       "t3",
+       "t4"
+      ],
+      "segments": [
+       {
+        "say": "No, you asked about the format; Mira said she’d write the release notes.",
+        "actions": [
+         {
+          "op": "highlight",
+          "object": "owners:0",
+          "role": "focus"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"Release notes owner\",\"beats\":[{\"id\":\"b4\",\"evidence\":[\"t3\",\"t4\"],\"segments\":[{\"say\":\"No, you asked about the format; Mira said she’d write the release notes.\",\"actions\":[{\"op\":\"highlight\",\"object\":\"owners:0\",\"role\":\"focus\"}]}]}]}"
+  }
+ ]
+}

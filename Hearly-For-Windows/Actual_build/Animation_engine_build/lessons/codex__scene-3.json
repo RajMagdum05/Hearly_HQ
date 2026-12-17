@@ -1,0 +1,151 @@
+{
+ "model": "gpt-6-sol (extended prompt)",
+ "case": "scene-3",
+ "turns": [
+  {
+   "question": "Why does this print four times? I expected three.",
+   "input": "Mode: voice\nQuestion: Why does this print four times? I expected three.\nA tutorial video plays in another window, but the question is asked about the editor in front.\nVision observation v1 (fresh look at count.js in the editor, legible):\nline 1: for (let i = 0; i <= 3; i++) {\nline 2:   console.log(i);\nline 3: }\nTerminal below shows: $ node count.js, then 0, 1, 2, 3 on separate lines.\nLive targets (verified): start_zero = the 0 in \"let i = 0\"; equals_sign = the = in \"i <= 3\"; terminal_output = the four printed lines.\nTranscript: none relevant. Notepad: empty.\nThe user edits their own code; Hearly never edits it.",
+   "ms": 26332,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "Why Four Prints",
+    "beats": [
+     {
+      "id": "b1",
+      "evidence": [
+       "v1"
+      ],
+      "segments": [
+       {
+        "say": "It prints four times because the loop includes zero and three: zero, one, two, three.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "values",
+          "kind": "row",
+          "content": [
+           "0",
+           "1",
+           "2",
+           "3"
+          ]
+         },
+         {
+          "op": "mark",
+          "target": "terminal_output",
+          "kind": "box"
+         }
+        ],
+        "if_target_missing": {
+         "target": "terminal_output",
+         "say": "It prints four times because the loop includes zero and three: zero, one, two, three.",
+         "actions": [
+          {
+           "op": "show",
+           "id": "values",
+           "kind": "row",
+           "content": [
+            "0",
+            "1",
+            "2",
+            "3"
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "say": "The equals sign in less than or equal to lets the loop run when i reaches three.",
+        "actions": [
+         {
+          "op": "mark",
+          "target": "equals_sign",
+          "kind": "ring"
+         }
+        ],
+        "if_target_missing": {
+         "target": "equals_sign",
+         "say": "Less than or equal to lets the loop run when i reaches three.",
+         "actions": [
+          {
+           "op": "highlight",
+           "object": "values:3",
+           "role": "focus"
+          }
+         ]
+        }
+       },
+       {
+        "say": "To print three times starting at zero, use i less than three.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "fix",
+          "kind": "code",
+          "content": "i < 3  →  0, 1, 2"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"Why Four Prints\",\"beats\":[{\"id\":\"b1\",\"evidence\":[\"v1\"],\"segments\":[{\"say\":\"It prints four times because the loop includes zero and three: zero, one, two, three.\",\"actions\":[{\"op\":\"show\",\"id\":\"values\",\"kind\":\"row\",\"content\":[\"0\",\"1\",\"2\",\"3\"]},{\"op\":\"mark\",\"target\":\"terminal_output\",\"kind\":\"box\"}],\"if_target_missing\":{\"target\":\"terminal_output\",\"say\":\"It prints four times because the loop includes zero and three: zero, one, two, three.\",\"actions\":[{\"op\":\"show\",\"id\":\"values\",\"kind\":\"row\",\"content\":[\"0\",\"1\",\"2\",\"3\"]}]}},{\"say\":\"The equals sign in less than or equal to lets the loop run when i reaches three.\",\"actions\":[{\"op\":\"mark\",\"target\":\"equals_sign\",\"kind\":\"ring\"}],\"if_target_missing\":{\"target\":\"equals_sign\",\"say\":\"Less than or equal to lets the loop run when i reaches three.\",\"actions\":[{\"op\":\"highlight\",\"object\":\"values:3\",\"role\":\"focus\"}]}},{\"say\":\"To print three times starting at zero, use i less than three.\",\"actions\":[{\"op\":\"show\",\"id\":\"fix\",\"kind\":\"code\",\"content\":\"i < 3  →  0, 1, 2\"}]}]}]}"
+  },
+  {
+   "question": "So should I start at 1 instead?",
+   "input": "Mode: voice\nQuestion: So should I start at 1 instead?\nThe editor is unchanged and the same live targets are verified.",
+   "ms": 7855,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "Three Prints",
+    "beats": [
+     {
+      "id": "b2",
+      "evidence": [
+       "v1"
+      ],
+      "segments": [
+       {
+        "say": "You can start at one if you want to print one, two, three.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "one_to_three",
+          "kind": "row",
+          "content": [
+           "1",
+           "2",
+           "3"
+          ]
+         }
+        ]
+       },
+       {
+        "say": "If you want zero, one, two, keep the start at zero and change the condition to i less than three.",
+        "actions": [
+         {
+          "op": "highlight",
+          "object": "values:0",
+          "role": "focus"
+         },
+         {
+          "op": "show",
+          "id": "zero_to_two",
+          "kind": "code",
+          "content": "i < 3 → 0, 1, 2"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"Three Prints\",\"beats\":[{\"id\":\"b2\",\"evidence\":[\"v1\"],\"segments\":[{\"say\":\"You can start at one if you want to print one, two, three.\",\"actions\":[{\"op\":\"show\",\"id\":\"one_to_three\",\"kind\":\"row\",\"content\":[\"1\",\"2\",\"3\"]}]},{\"say\":\"If you want zero, one, two, keep the start at zero and change the condition to i less than three.\",\"actions\":[{\"op\":\"highlight\",\"object\":\"values:0\",\"role\":\"focus\"},{\"op\":\"show\",\"id\":\"zero_to_two\",\"kind\":\"code\",\"content\":\"i < 3 → 0, 1, 2\"}]}]}]}"
+  }
+ ]
+}

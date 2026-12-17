@@ -1,0 +1,186 @@
+{
+ "model": "gpt-6-sol (extended prompt)",
+ "case": "scene-2",
+ "turns": [
+  {
+   "question": "Samajh nahi aaya. Why are we subtracting only the first number?",
+   "input": "Mode: voice\nQuestion: Samajh nahi aaya. Why are we subtracting only the first number?\nAsked on a paused lecture slide (slide 14, 12:12).\nVision observation v1: the row 2, 4, 3, 5 is written on the slide. A red box covers 2, 4, 3 labelled \"sum = 9\". A blue box covers 4, 3, 5 labelled \"new sum = ?\". The two boxes overlap on 4 and 3.\nTranscript t1 (12:05): \"Don't add everything again. Subtract the outgoing value and add the incoming one.\"\nLive targets (verified; the video may move on to slide 15): shared_values = the 4 and 3 inside both boxes; outgoing_2 = the 2 at the left edge of the red box; incoming_5 = the 5 at the right edge of the blue box.\nNotepad: empty.",
+   "ms": 11492,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "Sliding sum",
+    "beats": [
+     {
+      "id": "b1",
+      "evidence": [
+       "v1",
+       "t1",
+       "outgoing_2",
+       "shared_values"
+      ],
+      "segments": [
+       {
+        "say": "Sirf two subtract karte hain kyunki four aur three dono boxes mein hain; bahar sirf two gaya.",
+        "actions": [
+         {
+          "op": "mark",
+          "target": "outgoing_2",
+          "kind": "ring"
+         },
+         {
+          "op": "mark",
+          "target": "shared_values",
+          "kind": "underline"
+         },
+         {
+          "op": "show",
+          "id": "numbers",
+          "kind": "row",
+          "content": [
+           2,
+           4,
+           3,
+           5
+          ]
+         },
+         {
+          "op": "frame",
+          "id": "old",
+          "row": "numbers",
+          "range": [
+           0,
+           2
+          ]
+         },
+         {
+          "op": "move",
+          "id": "old",
+          "range": [
+           1,
+           3
+          ]
+         }
+        ],
+        "if_target_missing": {
+         "target": "outgoing_2",
+         "say": "Sirf two subtract karte hain kyunki drawing mein four aur three rehte hain; bahar sirf two gaya.",
+         "actions": [
+          {
+           "op": "show",
+           "id": "numbers",
+           "kind": "row",
+           "content": [
+            2,
+            4,
+            3,
+            5
+           ]
+          },
+          {
+           "op": "frame",
+           "id": "old",
+           "row": "numbers",
+           "range": [
+            0,
+            2
+           ]
+          },
+          {
+           "op": "move",
+           "id": "old",
+           "range": [
+            1,
+            3
+           ]
+          },
+          {
+           "op": "highlight",
+           "object": "numbers:0",
+           "role": "out"
+          }
+         ]
+        }
+       },
+       {
+        "say": "Five andar aata hai, isliye new sum nine minus two plus five, yani twelve.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "sum",
+          "kind": "equation",
+          "content": "9 − 2 + 5 = 12"
+         },
+         {
+          "op": "highlight",
+          "object": "numbers:3",
+          "role": "in"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"Sliding sum\",\"beats\":[{\"id\":\"b1\",\"evidence\":[\"v1\",\"t1\",\"outgoing_2\",\"shared_values\"],\"segments\":[{\"say\":\"Sirf two subtract karte hain kyunki four aur three dono boxes mein hain; bahar sirf two gaya.\",\"actions\":[{\"op\":\"mark\",\"target\":\"outgoing_2\",\"kind\":\"ring\"},{\"op\":\"mark\",\"target\":\"shared_values\",\"kind\":\"underline\"},{\"op\":\"show\",\"id\":\"numbers\",\"kind\":\"row\",\"content\":[2,4,3,5]},{\"op\":\"frame\",\"id\":\"old\",\"row\":\"numbers\",\"range\":[0,2]},{\"op\":\"move\",\"id\":\"old\",\"range\":[1,3]}],\"if_target_missing\":{\"target\":\"outgoing_2\",\"say\":\"Sirf two subtract karte hain kyunki drawing mein four aur three rehte hain; bahar sirf two gaya.\",\"actions\":[{\"op\":\"show\",\"id\":\"numbers\",\"kind\":\"row\",\"content\":[2,4,3,5]},{\"op\":\"frame\",\"id\":\"old\",\"row\":\"numbers\",\"range\":[0,2]},{\"op\":\"move\",\"id\":\"old\",\"range\":[1,3]},{\"op\":\"highlight\",\"object\":\"numbers:0\",\"role\":\"out\"}]}},{\"say\":\"Five andar aata hai, isliye new sum nine minus two plus five, yani twelve.\",\"actions\":[{\"op\":\"show\",\"id\":\"sum\",\"kind\":\"equation\",\"content\":\"9 − 2 + 5 = 12\"},{\"op\":\"highlight\",\"object\":\"numbers:3\",\"role\":\"in\"}]}]}]}"
+  },
+  {
+   "question": "Then why not just add all three again? Simpler na?",
+   "input": "Mode: voice\nQuestion: Then why not just add all three again? Simpler na?\nThe video has moved on to slide 15. No live targets.",
+   "ms": 9233,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "Sliding sum",
+    "beats": [
+     {
+      "id": "b2",
+      "evidence": [
+       "v1"
+      ],
+      "segments": [
+       {
+        "say": "Haan, all three dobara add karna bhi sahi hai: four plus three plus five is twelve.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "recount",
+          "kind": "equation",
+          "content": "4 + 3 + 5 = 12"
+         },
+         {
+          "op": "check",
+          "object": "recount"
+         }
+        ]
+       },
+       {
+        "say": "But four aur three pehle se sum mein hain, so nine minus two plus five se sirf changed numbers calculate karne padte hain.",
+        "actions": [
+         {
+          "op": "highlight",
+          "object": "numbers:1",
+          "role": "focus"
+         },
+         {
+          "op": "highlight",
+          "object": "numbers:2",
+          "role": "focus"
+         },
+         {
+          "op": "highlight",
+          "object": "sum",
+          "role": "good"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"Sliding sum\",\"beats\":[{\"id\":\"b2\",\"evidence\":[\"v1\"],\"segments\":[{\"say\":\"Haan, all three dobara add karna bhi sahi hai: four plus three plus five is twelve.\",\"actions\":[{\"op\":\"show\",\"id\":\"recount\",\"kind\":\"equation\",\"content\":\"4 + 3 + 5 = 12\"},{\"op\":\"check\",\"object\":\"recount\"}]},{\"say\":\"But four aur three pehle se sum mein hain, so nine minus two plus five se sirf changed numbers calculate karne padte hain.\",\"actions\":[{\"op\":\"highlight\",\"object\":\"numbers:1\",\"role\":\"focus\"},{\"op\":\"highlight\",\"object\":\"numbers:2\",\"role\":\"focus\"},{\"op\":\"highlight\",\"object\":\"sum\",\"role\":\"good\"}]}]}]}"
+  }
+ ]
+}

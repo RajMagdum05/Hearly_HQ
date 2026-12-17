@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "simulated": true,
+  "mode": "read",
+  "title": "Why not just add up every window again?",
+  "answer": "Re-adding costs k operations per window, so the whole pass becomes n times k. The running sum keeps it at one add and one subtract.",
+  "source": { "app": "VS Code", "detail": "sliding_window.py", "when": "just now" },
+  "sourceRefs": ["k_0031"],
+  "steps": [
+    {
+      "id": "f1",
+      "say": "Adding the window from scratch touches k numbers every time.",
+      "display": "From scratch: about n × k additions.",
+      "durationMs": 3000,
+      "sourceRefs": [],
+      "actions": []
+    },
+    {
+      "id": "f2",
+      "say": "The running sum touches only two: the one entering and the one leaving.",
+      "display": "Running sum: 2 operations per slide, about 2n in total.",
+      "durationMs": 3200,
+      "sourceRefs": ["k_0031"],
+      "actions": []
+    }
+  ],
+  "unclear": [],
+  "exampleIsIllustrative": true
+}

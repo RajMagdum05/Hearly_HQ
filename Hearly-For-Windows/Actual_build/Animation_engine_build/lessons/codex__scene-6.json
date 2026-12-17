@@ -1,0 +1,180 @@
+{
+ "model": "gpt-6-sol (extended prompt)",
+ "case": "scene-6",
+ "turns": [
+  {
+   "question": "Explain recursion with something I can picture.",
+   "input": "Mode: voice\nQuestion: Explain recursion with something I can picture.\nAsked over an empty homework file. No lecture, transcript, screenshot or live targets. Notepad is empty. Use an illustrative example.",
+   "ms": 11409,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "Recursion as Boxes",
+    "beats": [
+     {
+      "id": "b1",
+      "evidence": [],
+      "segments": [
+       {
+        "say": "Recursion is when a task solves a smaller version of itself until it reaches a stopping point.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "box3",
+          "kind": "card",
+          "content": "Box with 3 smaller boxes"
+         },
+         {
+          "op": "show",
+          "id": "box2",
+          "kind": "card",
+          "content": "Box with 2 smaller boxes",
+          "in": "box3"
+         },
+         {
+          "op": "show",
+          "id": "box1",
+          "kind": "card",
+          "content": "Box with 1 smaller box",
+          "in": "box2"
+         },
+         {
+          "op": "show",
+          "id": "empty",
+          "kind": "label",
+          "content": "Empty box: stop",
+          "in": "box1"
+         }
+        ]
+       },
+       {
+        "say": "Imagine opening a box, then opening the smaller box inside, until you find an empty one.",
+        "actions": [
+         {
+          "op": "highlight",
+          "object": "box3"
+         },
+         {
+          "op": "highlight",
+          "object": "box2"
+         },
+         {
+          "op": "highlight",
+          "object": "box1"
+         },
+         {
+          "op": "highlight",
+          "object": "empty"
+         }
+        ]
+       },
+       {
+        "say": "Once you reach the empty box, you're done opening boxes and can close them in reverse order.",
+        "actions": [
+         {
+          "op": "highlight",
+          "object": "empty",
+          "role": "good"
+         },
+         {
+          "op": "show",
+          "id": "return",
+          "kind": "steps",
+          "content": [
+           "Close small box",
+           "Close middle box",
+           "Close big box"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"Recursion as Boxes\",\"beats\":[{\"id\":\"b1\",\"evidence\":[],\"segments\":[{\"say\":\"Recursion is when a task solves a smaller version of itself until it reaches a stopping point.\",\"actions\":[{\"op\":\"show\",\"id\":\"box3\",\"kind\":\"card\",\"content\":\"Box with 3 smaller boxes\"},{\"op\":\"show\",\"id\":\"box2\",\"kind\":\"card\",\"content\":\"Box with 2 smaller boxes\",\"in\":\"box3\"},{\"op\":\"show\",\"id\":\"box1\",\"kind\":\"card\",\"content\":\"Box with 1 smaller box\",\"in\":\"box2\"},{\"op\":\"show\",\"id\":\"empty\",\"kind\":\"label\",\"content\":\"Empty box: stop\",\"in\":\"box1\"}]},{\"say\":\"Imagine opening a box, then opening the smaller box inside, until you find an empty one.\",\"actions\":[{\"op\":\"highlight\",\"object\":\"box3\"},{\"op\":\"highlight\",\"object\":\"box2\"},{\"op\":\"highlight\",\"object\":\"box1\"},{\"op\":\"highlight\",\"object\":\"empty\"}]},{\"say\":\"Once you reach the empty box, you're done opening boxes and can close them in reverse order.\",\"actions\":[{\"op\":\"highlight\",\"object\":\"empty\",\"role\":\"good\"},{\"op\":\"show\",\"id\":\"return\",\"kind\":\"steps\",\"content\":[\"Close small box\",\"Close middle box\",\"Close big box\"]}]}]}]}"
+  },
+  {
+   "question": "But once you reach the smallest one, how does the answer get back out?",
+   "input": "Mode: voice\nQuestion: But once you reach the smallest one, how does the answer get back out?\nNo live targets.",
+   "ms": 9695,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "Getting the Answer Out",
+    "beats": [
+     {
+      "id": "b2",
+      "evidence": [],
+      "segments": [
+       {
+        "say": "The smallest box gives its answer to the box that opened it.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "small_answer",
+          "kind": "label",
+          "content": "Answer: 0",
+          "right_of": "empty"
+         },
+         {
+          "op": "connect",
+          "from": "empty",
+          "to": "box1",
+          "label": "0"
+         }
+        ]
+       },
+       {
+        "say": "Each waiting box uses that answer and passes its own answer back, one box at a time.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "one_answer",
+          "kind": "label",
+          "content": "1",
+          "right_of": "box1"
+         },
+         {
+          "op": "show",
+          "id": "two_answer",
+          "kind": "label",
+          "content": "2",
+          "right_of": "box2"
+         },
+         {
+          "op": "show",
+          "id": "three_answer",
+          "kind": "label",
+          "content": "3",
+          "right_of": "box3"
+         },
+         {
+          "op": "connect",
+          "from": "box1",
+          "to": "box2",
+          "label": "1"
+         },
+         {
+          "op": "connect",
+          "from": "box2",
+          "to": "box3",
+          "label": "2"
+         },
+         {
+          "op": "highlight",
+          "object": "three_answer",
+          "role": "good"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"Getting the Answer Out\",\"beats\":[{\"id\":\"b2\",\"evidence\":[],\"segments\":[{\"say\":\"The smallest box gives its answer to the box that opened it.\",\"actions\":[{\"op\":\"show\",\"id\":\"small_answer\",\"kind\":\"label\",\"content\":\"Answer: 0\",\"right_of\":\"empty\"},{\"op\":\"connect\",\"from\":\"empty\",\"to\":\"box1\",\"label\":\"0\"}]},{\"say\":\"Each waiting box uses that answer and passes its own answer back, one box at a time.\",\"actions\":[{\"op\":\"show\",\"id\":\"one_answer\",\"kind\":\"label\",\"content\":\"1\",\"right_of\":\"box1\"},{\"op\":\"show\",\"id\":\"two_answer\",\"kind\":\"label\",\"content\":\"2\",\"right_of\":\"box2\"},{\"op\":\"show\",\"id\":\"three_answer\",\"kind\":\"label\",\"content\":\"3\",\"right_of\":\"box3\"},{\"op\":\"connect\",\"from\":\"box1\",\"to\":\"box2\",\"label\":\"1\"},{\"op\":\"connect\",\"from\":\"box2\",\"to\":\"box3\",\"label\":\"2\"},{\"op\":\"highlight\",\"object\":\"three_answer\",\"role\":\"good\"}]}]}]}"
+  }
+ ]
+}

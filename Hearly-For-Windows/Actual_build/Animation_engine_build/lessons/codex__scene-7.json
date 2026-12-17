@@ -1,0 +1,137 @@
+{
+ "model": "gpt-6-sol (extended prompt)",
+ "case": "scene-7",
+ "turns": [
+  {
+   "question": "Quiz me on this part.",
+   "input": "Mode: voice\nQuestion: Quiz me on this part.\nAsked on the paused lecture right after the sliding window sum explanation (part watched: 09:12 to 12:40).\nVision observation v1: the slide shows the row 2, 4, 3, 5 with a box over 2, 4, 3 (sum 9) and the box moving right to cover 4, 3, 5.\nTranscript t1 (11:50): \"When the box moves right, the value at the left edge leaves and the new value comes in.\"\nTranscript t2 (12:10): \"The values inside both boxes are already counted in the old sum.\"\nTranscript t3 (12:30): \"So new sum = old sum minus outgoing plus incoming: 9 minus 2 plus 5 is 12.\"\nLive targets (verified): window_box = the box on the slide; row_values = the row 2, 4, 3, 5.\nNotepad: empty. Ask one question at a time and wait for the answer.",
+   "ms": 9847,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "Sliding Window Quiz",
+    "beats": [
+     {
+      "id": "b1",
+      "evidence": [
+       "v1",
+       "t1",
+       "t3"
+      ],
+      "segments": [
+       {
+        "say": "The box moves right: starting from nine, what is the new sum?",
+        "actions": [
+         {
+          "op": "mark",
+          "target": "window_box",
+          "kind": "box"
+         },
+         {
+          "op": "show",
+          "id": "values",
+          "kind": "row",
+          "content": [
+           2,
+           4,
+           3,
+           5
+          ]
+         },
+         {
+          "op": "frame",
+          "id": "old_window",
+          "row": "values",
+          "range": [
+           0,
+           2
+          ]
+         }
+        ],
+        "if_target_missing": {
+         "target": "window_box",
+         "say": "In this row, the box moves right from two, four, three; starting from nine, what is the new sum?",
+         "actions": [
+          {
+           "op": "show",
+           "id": "values",
+           "kind": "row",
+           "content": [
+            2,
+            4,
+            3,
+            5
+           ]
+          },
+          {
+           "op": "frame",
+           "id": "old_window",
+           "row": "values",
+           "range": [
+            0,
+            2
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"Sliding Window Quiz\",\"beats\":[{\"id\":\"b1\",\"evidence\":[\"v1\",\"t1\",\"t3\"],\"segments\":[{\"say\":\"The box moves right: starting from nine, what is the new sum?\",\"actions\":[{\"op\":\"mark\",\"target\":\"window_box\",\"kind\":\"box\"},{\"op\":\"show\",\"id\":\"values\",\"kind\":\"row\",\"content\":[2,4,3,5]},{\"op\":\"frame\",\"id\":\"old_window\",\"row\":\"values\",\"range\":[0,2]}],\"if_target_missing\":{\"target\":\"window_box\",\"say\":\"In this row, the box moves right from two, four, three; starting from nine, what is the new sum?\",\"actions\":[{\"op\":\"show\",\"id\":\"values\",\"kind\":\"row\",\"content\":[2,4,3,5]},{\"op\":\"frame\",\"id\":\"old_window\",\"row\":\"values\",\"range\":[0,2]}]}}]}]}"
+  },
+  {
+   "question": "5 leaves.",
+   "input": "Mode: voice\nQuestion (the learner's answer to your first quiz question): 5 leaves.\nThe slide is unchanged and the same live targets are verified.",
+   "ms": 10155,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "Sliding Window Quiz",
+    "beats": [
+     {
+      "id": "b2",
+      "evidence": [
+       "v1",
+       "t1",
+       "t3"
+      ],
+      "segments": [
+       {
+        "say": "Two leaves when the box moves right; five comes in.",
+        "actions": [
+         {
+          "op": "move",
+          "id": "old_window",
+          "range": [
+           1,
+           3
+          ]
+         },
+         {
+          "op": "highlight",
+          "object": "values:0",
+          "role": "out"
+         },
+         {
+          "op": "highlight",
+          "object": "values:3",
+          "role": "in"
+         }
+        ]
+       },
+       {
+        "say": "Starting from nine, what is the new sum?",
+        "actions": []
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"Sliding Window Quiz\",\"beats\":[{\"id\":\"b2\",\"evidence\":[\"v1\",\"t1\",\"t3\"],\"segments\":[{\"say\":\"Two leaves when the box moves right; five comes in.\",\"actions\":[{\"op\":\"move\",\"id\":\"old_window\",\"range\":[1,3]},{\"op\":\"highlight\",\"object\":\"values:0\",\"role\":\"out\"},{\"op\":\"highlight\",\"object\":\"values:3\",\"role\":\"in\"}]},{\"say\":\"Starting from nine, what is the new sum?\",\"actions\":[]}]}]}"
+  }
+ ]
+}

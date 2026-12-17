@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
+    <!-- Silero VAD (MIT, 1.25 MB). Copied next to the app as models/silero_vad_16k_op15.onnx. -->
+    <Content Include="../../../Models/VAD/silero_vad_16k_op15.onnx" Link="models/silero_vad_16k_op15.onnx" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../../Models/VAD/SILERO_LICENSE.txt" Link="models/SILERO_LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

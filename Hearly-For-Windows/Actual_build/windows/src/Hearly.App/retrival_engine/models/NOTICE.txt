@@ -1,0 +1,8 @@
+all-MiniLM-L6-v2
+Upstream model: sentence-transformers/all-MiniLM-L6-v2
+Quantized ONNX conversion: Xenova/all-MiniLM-L6-v2
+Source revision: 751bff37182d3f1213fa05d7196b954e230abad9
+Source URL: https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9
+License: Apache License 2.0 (LICENSE.txt)
+SHA-256 model_quantized.onnx: AFDB6F1A0E45B715D0BB9B11772F032C399BABD23BFC31FED1C170AFC848BDB1
+SHA-256 vocab.txt: 07ECED375CEC144D27C900241F3E339478DEC958F92FDDBC551F295C992038A3

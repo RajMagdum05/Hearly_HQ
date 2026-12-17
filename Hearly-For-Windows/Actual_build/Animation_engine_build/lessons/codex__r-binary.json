@@ -1,0 +1,132 @@
+{
+ "model": "gpt-6-sol (extended prompt)",
+ "case": "r-binary",
+ "turns": [
+  {
+   "question": "Why is it 8 for the first 1?",
+   "input": "Mode: voice\nQuestion: Why is it 8 for the first 1?\nVision observation v1 (window \"Number systems · lesson 3\", legible):\n  Convert 1011 (base 2) to base 10\n  1011 = 1·8 + 0·4 + 1·2 + 1·1\n       = 11\nLive targets (verified): place_values = \"8 + 0·4 + 1·2 + 1·1\"; answer = \"11\".\nNotepad: empty.",
+   "ms": 9115,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "Binary Place Values",
+    "beats": [
+     {
+      "id": "b1",
+      "evidence": [
+       "v1"
+      ],
+      "segments": [
+       {
+        "say": "The first 1 means eight because it is in the eights place of the binary number 1011.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "places",
+          "kind": "row",
+          "content": [
+           "8",
+           "4",
+           "2",
+           "1"
+          ]
+         },
+         {
+          "op": "show",
+          "id": "digits",
+          "kind": "row",
+          "content": [
+           "1",
+           "0",
+           "1",
+           "1"
+          ],
+          "below": "places"
+         },
+         {
+          "op": "highlight",
+          "object": "places:0",
+          "role": "focus"
+         }
+        ]
+       },
+       {
+        "say": "Binary place values double as you move left: one, two, four, eight.",
+        "actions": [
+         {
+          "op": "highlight",
+          "object": "places",
+          "role": "focus"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"Binary Place Values\",\"beats\":[{\"id\":\"b1\",\"evidence\":[\"v1\"],\"segments\":[{\"say\":\"The first 1 means eight because it is in the eights place of the binary number 1011.\",\"actions\":[{\"op\":\"show\",\"id\":\"places\",\"kind\":\"row\",\"content\":[\"8\",\"4\",\"2\",\"1\"]},{\"op\":\"show\",\"id\":\"digits\",\"kind\":\"row\",\"content\":[\"1\",\"0\",\"1\",\"1\"],\"below\":\"places\"},{\"op\":\"highlight\",\"object\":\"places:0\",\"role\":\"focus\"}]},{\"say\":\"Binary place values double as you move left: one, two, four, eight.\",\"actions\":[{\"op\":\"highlight\",\"object\":\"places\",\"role\":\"focus\"}]}]}]}"
+  },
+  {
+   "question": "So what would 1111 be?",
+   "input": "Mode: voice\nQuestion: So what would 1111 be?\nThe screen is unchanged and the same live targets are verified.",
+   "ms": 8201,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "Binary Place Values",
+    "beats": [
+     {
+      "id": "b2",
+      "evidence": [
+       "v1"
+      ],
+      "segments": [
+       {
+        "say": "1111 in binary is fifteen in base ten.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "new_digits",
+          "kind": "row",
+          "content": [
+           "1",
+           "1",
+           "1",
+           "1"
+          ],
+          "below": "digits"
+         },
+         {
+          "op": "highlight",
+          "object": "new_digits:1",
+          "role": "in"
+         }
+        ]
+       },
+       {
+        "say": "That changed zero to one in the fours place, so eight plus four plus two plus one makes fifteen.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "sum",
+          "kind": "equation",
+          "content": "8 + 4 + 2 + 1 = 15",
+          "below": "new_digits"
+         },
+         {
+          "op": "highlight",
+          "object": "places:1",
+          "role": "focus"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"Binary Place Values\",\"beats\":[{\"id\":\"b2\",\"evidence\":[\"v1\"],\"segments\":[{\"say\":\"1111 in binary is fifteen in base ten.\",\"actions\":[{\"op\":\"show\",\"id\":\"new_digits\",\"kind\":\"row\",\"content\":[\"1\",\"1\",\"1\",\"1\"],\"below\":\"digits\"},{\"op\":\"highlight\",\"object\":\"new_digits:1\",\"role\":\"in\"}]},{\"say\":\"That changed zero to one in the fours place, so eight plus four plus two plus one makes fifteen.\",\"actions\":[{\"op\":\"show\",\"id\":\"sum\",\"kind\":\"equation\",\"content\":\"8 + 4 + 2 + 1 = 15\",\"below\":\"new_digits\"},{\"op\":\"highlight\",\"object\":\"places:1\",\"role\":\"focus\"}]}]}]}"
+  }
+ ]
+}

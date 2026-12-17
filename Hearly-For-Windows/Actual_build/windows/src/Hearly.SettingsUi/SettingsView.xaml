@@ -1,0 +1,561 @@
+<UserControl x:Class="Hearly.SettingsUi.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Hearly.SettingsUi"
+             MinWidth="520" MinHeight="400"
+             TextOptions.TextFormattingMode="Display"
+             UseLayoutRounding="True"
+             Focusable="False">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Hearly.SettingsUi;component/Themes/HearlyTheme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <!-- Smoked-glass panel (§5 materials): dock surface, 1 px outer stroke, top highlight lip. -->
+    <Border x:Name="Panel" CornerRadius="18" Background="{StaticResource Hearly.SurfaceDock}"
+            BorderBrush="{StaticResource Hearly.OuterStroke}" BorderThickness="1" ClipToBounds="False">
+        <Grid>
+            <Border CornerRadius="17" BorderBrush="{StaticResource Hearly.Highlight}" BorderThickness="0,1,0,0" IsHitTestVisible="False" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition x:Name="SidebarColumn" Width="212" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Sidebar -->
+                <Border x:Name="Sidebar" Grid.Column="0" Background="{StaticResource Hearly.SurfaceSidebar}" CornerRadius="17,0,0,17"
+                        BorderBrush="{StaticResource Hearly.Hairline}" BorderThickness="0,0,1,0">
+                    <DockPanel Margin="12,14,12,12">
+                        <Grid x:Name="BrandRow" DockPanel.Dock="Top" Margin="4,0,0,14" Background="Transparent"
+                              MouseLeftButtonDown="OnDragAreaMouseDown">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="30" Height="30" CornerRadius="8" Background="{StaticResource Hearly.BgBase}"
+                                        BorderBrush="{StaticResource Hearly.Hairline}" BorderThickness="1">
+                                    <Image Source="{StaticResource Hearly.SignalMark}" Width="22" Height="22"
+                                           RenderOptions.BitmapScalingMode="HighQuality" />
+                                </Border>
+                                <StackPanel x:Name="BrandText" Margin="10,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="Hearly" FontFamily="{StaticResource Hearly.FontDisplay}" FontSize="15"
+                                               FontWeight="SemiBold" Foreground="{StaticResource Hearly.TextPrimary}" />
+                                    <TextBlock Text="Settings" FontFamily="{StaticResource Hearly.FontSmall}" FontSize="11"
+                                               Foreground="{StaticResource Hearly.TextTertiary}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock x:Name="SidebarHint" DockPanel.Dock="Bottom" Margin="6,8,0,0" TextWrapping="Wrap"
+                                   FontFamily="{StaticResource Hearly.FontSmall}" FontSize="11"
+                                   Foreground="{StaticResource Hearly.TextTertiary}"
+                                   Text="Ctrl+Tab switches pages" />
+
+                        <ListBox x:Name="NavList" Background="Transparent" BorderThickness="0" Padding="0"
+                                 SelectionMode="Single" SelectedValuePath="Page"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 ItemContainerStyle="{StaticResource Hearly.NavItem}"
+                                 KeyboardNavigation.TabNavigation="Once"
+                                 AutomationProperties.Name="Settings pages"
+                                 SelectionChanged="OnNavSelectionChanged">
+                            <ListBox.Template>
+                                <ControlTemplate TargetType="ListBox">
+                                    <ScrollViewer Focusable="False" VerticalScrollBarVisibility="Auto">
+                                        <ItemsPresenter />
+                                    </ScrollViewer>
+                                </ControlTemplate>
+                            </ListBox.Template>
+                            <ListBox.GroupStyle>
+                                <GroupStyle>
+                                    <GroupStyle.HeaderTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Name}" Margin="6,10,0,4"
+                                                       FontFamily="{StaticResource Hearly.FontSmall}" FontSize="11" FontWeight="SemiBold"
+                                                       Foreground="{StaticResource Hearly.TextTertiary}"
+                                                       Visibility="{Binding DataContext.ShowGroupHeaders, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource BoolToVisibility}}" />
+                                        </DataTemplate>
+                                    </GroupStyle.HeaderTemplate>
+                                </GroupStyle>
+                            </ListBox.GroupStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate DataType="{x:Type local:NavEntry}">
+                                    <StackPanel Orientation="Horizontal" ToolTip="{Binding Label}">
+                                        <Border x:Name="Chip" Style="{StaticResource Hearly.IconChip}">
+                                            <TextBlock x:Name="Glyph" Text="{Binding Glyph}" Style="{StaticResource Hearly.IconGlyph}"
+                                                       Foreground="{StaticResource Hearly.TextSecondary}" />
+                                        </Border>
+                                        <TextBlock x:Name="Label" Text="{Binding Label}" Margin="10,0,0,0" VerticalAlignment="Center"
+                                                   FontFamily="{StaticResource Hearly.FontText}" FontSize="13"
+                                                   Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+                                    </StackPanel>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                            <Setter TargetName="Chip" Property="Background" Value="{StaticResource Hearly.AccentSoft}" />
+                                            <Setter TargetName="Glyph" Property="Foreground" Value="{StaticResource Hearly.Accent}" />
+                                            <Setter TargetName="Label" Property="FontWeight" Value="SemiBold" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding DataContext.IsSidebarCompact, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
+                                            <Setter TargetName="Label" Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+                </Border>
+
+                <!-- Content -->
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Header: page icon, title, subtitle, close. The header doubles as the window's drag area. -->
+                    <Grid x:Name="Header" Grid.Row="0" Margin="24,18,14,6" Background="Transparent"
+                          MouseLeftButtonDown="OnDragAreaMouseDown">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="36" Height="36" CornerRadius="9" Background="{StaticResource Hearly.AccentSoft}" VerticalAlignment="Top">
+                            <TextBlock x:Name="HeaderGlyph" Style="{StaticResource Hearly.IconGlyph}" FontSize="16"
+                                       Foreground="{StaticResource Hearly.Accent}" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="HeaderTitle" Style="{StaticResource Hearly.PageTitle}" AutomationProperties.HeadingLevel="Level1" />
+                            <TextBlock x:Name="HeaderSubtitle" Style="{StaticResource Hearly.PageSubtitle}" />
+                        </StackPanel>
+                        <Button x:Name="CloseButton" Grid.Column="2" Style="{StaticResource Hearly.IconButton}" VerticalAlignment="Top"
+                                Content="&#xE8BB;" ToolTip="Close without saving (Esc)"
+                                AutomationProperties.Name="Close without saving" Click="OnCancelClick" />
+                    </Grid>
+
+                    <ScrollViewer x:Name="ContentScroller" Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled" Focusable="False" Padding="24,0,24,20">
+                        <Grid x:Name="PageHost" MaxWidth="640" HorizontalAlignment="Stretch">
+                            <Grid.RenderTransform>
+                                <TranslateTransform x:Name="PageShift" />
+                            </Grid.RenderTransform>
+
+                            <!-- General -->
+                            <StackPanel x:Name="GeneralPage">
+                                <TextBlock Style="{StaticResource Hearly.SectionLabel}" Text="Panel" />
+                                <Border Style="{StaticResource Hearly.Card}">
+                                    <StackPanel>
+                                        <Grid Margin="16,14">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,16,0">
+                                                <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Expand on hover" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Text="Open the panel when the pointer rests on the Hearly capsule." />
+                                            </StackPanel>
+                                            <CheckBox x:Name="ExpandOnHoverToggle" Grid.Column="1" Style="{StaticResource Hearly.Switch}"
+                                                      IsChecked="{Binding ExpandOnHover}" AutomationProperties.Name="Expand on hover" />
+                                        </Grid>
+                                        <Border Style="{StaticResource Hearly.RowDivider}" />
+                                        <Grid Margin="16,14">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,16,0">
+                                                <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Open panel on launch" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Text="Show the panel when Hearly starts, so you can see it is running." />
+                                            </StackPanel>
+                                            <CheckBox x:Name="OpenPanelOnLaunchToggle" Grid.Column="1" Style="{StaticResource Hearly.Switch}"
+                                                      IsChecked="{Binding OpenPanelOnLaunch}" AutomationProperties.Name="Open panel on launch" />
+                                        </Grid>
+                                        <Border Style="{StaticResource Hearly.RowDivider}" />
+                                        <Grid Margin="16,14">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,16,0">
+                                                <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Start with Windows" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Text="Hearly starts hidden when you sign in, so Alt + X and &quot;Hey Hearly&quot; always work." />
+                                            </StackPanel>
+                                            <CheckBox x:Name="StartWithWindowsToggle" Grid.Column="1" Style="{StaticResource Hearly.Switch}"
+                                                      IsChecked="{Binding StartWithWindows}" AutomationProperties.Name="Start with Windows" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Style="{StaticResource Hearly.SectionLabel}" Text="Motion" />
+                                <Border Style="{StaticResource Hearly.Card}">
+                                    <StackPanel>
+                                        <Grid Margin="16,14">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,16,0">
+                                                <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Enable animations" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Text="Spring motion when the panel opens, closes and changes state. Turn off to keep Hearly still." />
+                                            </StackPanel>
+                                            <CheckBox x:Name="EnableAnimationsToggle" Grid.Column="1" Style="{StaticResource Hearly.Switch}"
+                                                      IsChecked="{Binding EnableAnimations}" AutomationProperties.Name="Enable animations" />
+                                        </Grid>
+                                        <Border x:Name="SystemMotionNote" Margin="16,0,16,14" Padding="10,8" CornerRadius="8"
+                                                Background="{StaticResource Hearly.BgBase}"
+                                                Visibility="{Binding ShowSystemMotionNote, Converter={StaticResource BoolToVisibility}}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Style="{StaticResource Hearly.IconGlyph}" Text="&#xE946;" Foreground="{StaticResource Hearly.TextSecondary}" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Margin="8,0,0,0"
+                                                           Text="Windows animation effects are off, so Hearly stays still either way." />
+                                            </StackPanel>
+                                        </Border>
+                                        <Grid Margin="16,0,16,14">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,16,0">
+                                                <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Interface sounds" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Text="Soft, quiet tones when Hearly appears, starts and stops listening, and answers." />
+                                            </StackPanel>
+                                            <CheckBox x:Name="PlaySoundsToggle" Grid.Column="1" Style="{StaticResource Hearly.Switch}"
+                                                      IsChecked="{Binding PlaySounds}" AutomationProperties.Name="Interface sounds" />
+                                        </Grid>
+                                        <Grid Margin="16,0,16,14">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,16,0">
+                                                <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Click sounds" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Text="A soft click when you press a button or switch in Hearly." />
+                                            </StackPanel>
+                                            <CheckBox x:Name="PlayClickSoundsToggle" Grid.Column="1" Style="{StaticResource Hearly.Switch}"
+                                                      IsChecked="{Binding PlayClickSounds}" AutomationProperties.Name="Click sounds" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Shortcuts -->
+                            <StackPanel x:Name="ShortcutsPage" Visibility="Collapsed">
+                                <TextBlock Style="{StaticResource Hearly.SectionLabel}" Text="Ask Hearly" />
+                                <Border Style="{StaticResource Hearly.Card}">
+                                    <StackPanel x:Name="ShortcutRows">
+                                        <Grid Margin="16,14">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,16,0">
+                                                <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Tap" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Text="Opens the question composer so you can type." />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" AutomationProperties.Name="Tap Alt+X">
+                                                <Border Style="{StaticResource Hearly.KeyCap}"><TextBlock Style="{StaticResource Hearly.KeyCapText}" Text="Alt" /></Border>
+                                                <Border Style="{StaticResource Hearly.KeyCap}"><TextBlock Style="{StaticResource Hearly.KeyCapText}" Text="X" /></Border>
+                                                <TextBlock Style="{StaticResource Hearly.ChipText}" VerticalAlignment="Center" Margin="4,0,0,0" Width="30" Text="tap" />
+                                            </StackPanel>
+                                        </Grid>
+                                        <Border Style="{StaticResource Hearly.RowDivider}" />
+                                        <Grid Margin="16,14">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,16,0">
+                                                <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Hold" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Text="Hold for a moment to speak. Release to send your question." />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" AutomationProperties.Name="Hold Alt+X">
+                                                <Border Style="{StaticResource Hearly.KeyCap}"><TextBlock Style="{StaticResource Hearly.KeyCapText}" Text="Alt" /></Border>
+                                                <Border Style="{StaticResource Hearly.KeyCap}"><TextBlock Style="{StaticResource Hearly.KeyCapText}" Text="X" /></Border>
+                                                <TextBlock Style="{StaticResource Hearly.ChipText}" VerticalAlignment="Center" Margin="4,0,0,0" Width="30" Text="hold" />
+                                            </StackPanel>
+                                        </Grid>
+                                        <Border Style="{StaticResource Hearly.RowDivider}" />
+                                        <Grid Margin="16,14">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,16,0">
+                                                <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Double tap" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Text="Starts hands-free listening. Press Alt+X again, or Stop and send, to submit." />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" AutomationProperties.Name="Double tap Alt+X">
+                                                <Border Style="{StaticResource Hearly.KeyCap}"><TextBlock Style="{StaticResource Hearly.KeyCapText}" Text="Alt" /></Border>
+                                                <Border Style="{StaticResource Hearly.KeyCap}"><TextBlock Style="{StaticResource Hearly.KeyCapText}" Text="X" /></Border>
+                                                <TextBlock Style="{StaticResource Hearly.ChipText}" VerticalAlignment="Center" Margin="4,0,0,0" Width="30" Text="× 2" />
+                                            </StackPanel>
+                                        </Grid>
+                                        <Border Style="{StaticResource Hearly.RowDivider}" />
+                                        <Grid Margin="16,14">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,16,0">
+                                                <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Cancel" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Text="Discards the question in progress." />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" AutomationProperties.Name="Escape cancels" Margin="0,0,34,0">
+                                                <Border Style="{StaticResource Hearly.KeyCap}"><TextBlock Style="{StaticResource Hearly.KeyCapText}" Text="Esc" /></Border>
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                                <TextBlock Style="{StaticResource Hearly.RowText}" Margin="4,10,0,0"
+                                           Text="A second press that is held becomes push-to-talk, not a double tap." />
+
+                                <TextBlock Style="{StaticResource Hearly.SectionLabel}" Text="Customize" />
+                                <Border Style="{StaticResource Hearly.Card}">
+                                    <Grid Margin="16,14">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,12,0">
+                                            <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Change shortcut" />
+                                            <TextBlock Style="{StaticResource Hearly.RowText}" Text="Alt+X is fixed in this build." />
+                                        </StackPanel>
+                                        <Border Grid.Column="1" Style="{StaticResource Hearly.UnavailableChip}" Margin="0,0,10,0">
+                                            <TextBlock Style="{StaticResource Hearly.ChipText}" Text="Not available yet" />
+                                        </Border>
+                                        <Button x:Name="ChangeShortcutButton" Grid.Column="2" Style="{StaticResource Hearly.SecondaryButton}"
+                                                Content="Record…" IsEnabled="False" Tag="Unavailable"
+                                                AutomationProperties.Name="Change shortcut, not available yet" />
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Audio -->
+                            <StackPanel x:Name="AudioPage" Visibility="Collapsed">
+                                <TextBlock Style="{StaticResource Hearly.SectionLabel}" Text="Question microphone" />
+                                <Border Style="{StaticResource Hearly.Card}">
+                                    <StackPanel>
+                                        <Grid Margin="16,14">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,16,0">
+                                                <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Input device" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Text="Hearly listens through the Windows default input device. Change it in Windows sound settings." />
+                                            </StackPanel>
+                                            <Button x:Name="OpenSoundSettingsButton" Grid.Column="1" Style="{StaticResource Hearly.SecondaryButton}"
+                                                    Content="Sound settings" VerticalAlignment="Center" Click="OnOpenSoundSettings"
+                                                    AutomationProperties.Name="Open Windows sound settings" />
+                                        </Grid>
+                                        <Border Style="{StaticResource Hearly.RowDivider}" />
+                                        <Grid Margin="16,14">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,16,0">
+                                                <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Question length" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Text="A spoken question stops and sends after 60 seconds." />
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1" Style="{StaticResource Hearly.RowTitle}" VerticalAlignment="Center" Text="60 s" />
+                                        </Grid>
+                                        <Border Style="{StaticResource Hearly.RowDivider}" />
+                                        <Grid Margin="16,14">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,12,0">
+                                                <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Choose a microphone in Hearly" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Text="Pick a device just for Hearly." />
+                                            </StackPanel>
+                                            <Border Grid.Column="1" Style="{StaticResource Hearly.UnavailableChip}" Margin="0,0,10,0">
+                                                <TextBlock Style="{StaticResource Hearly.ChipText}" Text="Not available yet" />
+                                            </Border>
+                                            <Button x:Name="DevicePicker" Grid.Column="2" Style="{StaticResource Hearly.SecondaryButton}" IsEnabled="False" Tag="Unavailable"
+                                                    AutomationProperties.Name="Microphone for Hearly, not available yet">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="Windows default" />
+                                                    <TextBlock Text="&#xE70D;" FontFamily="{StaticResource Hearly.FontIcons}" FontSize="10" FontWeight="Normal" Margin="8,2,0,0" />
+                                                </StackPanel>
+                                            </Button>
+                                        </Grid>
+                                        <Border Style="{StaticResource Hearly.RowDivider}" />
+                                        <Grid Margin="16,14">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,12,0">
+                                                <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Test microphone" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Text="Settings does not open the microphone. The live level shows in the capsule while you ask." />
+                                            </StackPanel>
+                                            <Border Grid.Column="1" Style="{StaticResource Hearly.UnavailableChip}" Margin="0,0,10,0">
+                                                <TextBlock Style="{StaticResource Hearly.ChipText}" Text="Not available yet" />
+                                            </Border>
+                                            <Button x:Name="MicTestButton" Grid.Column="2" Style="{StaticResource Hearly.SecondaryButton}"
+                                                    Content="Test" IsEnabled="False" Tag="Unavailable"
+                                                    AutomationProperties.Name="Test microphone, not available yet" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Style="{StaticResource Hearly.SectionLabel}" Text="Voice replies" />
+                                <Border Style="{StaticResource Hearly.Card}">
+                                    <Grid Margin="16,14">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,12,0">
+                                            <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Speak answers aloud" />
+                                            <TextBlock Style="{StaticResource Hearly.RowText}" Text="Hearly does not speak yet. Answers appear as text." />
+                                        </StackPanel>
+                                        <Border Grid.Column="1" Style="{StaticResource Hearly.UnavailableChip}" Margin="0,0,10,0">
+                                            <TextBlock Style="{StaticResource Hearly.ChipText}" Text="Not available yet" />
+                                        </Border>
+                                        <CheckBox x:Name="VoiceRepliesToggle" Grid.Column="2" Style="{StaticResource Hearly.Switch}"
+                                                  IsChecked="False" IsEnabled="False" Tag="Unavailable"
+                                                  AutomationProperties.Name="Speak answers aloud, not available yet" />
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Privacy -->
+                            <StackPanel x:Name="PrivacyPage" Visibility="Collapsed">
+                                <Button x:Name="CaptureAppsButton" Style="{StaticResource Hearly.SecondaryButton}"
+                                        HorizontalAlignment="Left" Margin="0,0,0,12"
+                                        Content="Which apps Hearly should hear" Click="OnCaptureAppsRequested" />
+                                <TextBlock Style="{StaticResource Hearly.SectionLabel}" Text="What stays on this device" />
+                                <Border Style="{StaticResource Hearly.Card}">
+                                    <StackPanel>
+                                        <Grid Margin="16,14">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                            <TextBlock Style="{StaticResource Hearly.IconGlyph}" Text="&#xE720;" VerticalAlignment="Top" Margin="0,2,12,0" Foreground="{StaticResource Hearly.TextSecondary}" />
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Question audio" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Text="Your question audio is processed locally by default and is not saved to disk. If you enable Gnani or Groq in the tray, microphone questions up to 30 seconds are sent to the selected provider for transcription." />
+                                            </StackPanel>
+                                        </Grid>
+                                        <Border Style="{StaticResource Hearly.RowDivider}" />
+                                        <Grid Margin="16,14">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                            <TextBlock Style="{StaticResource Hearly.IconGlyph}" Text="&#xE7C4;" VerticalAlignment="Top" Margin="0,2,12,0" Foreground="{StaticResource Hearly.TextSecondary}" />
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Active app" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Text="When you ask, Hearly notes the app and window title in front. Automatic screenshots stay on this device for up to 24 hours. Hearly removes the oldest screenshots first at the 256 MiB limit and pauses image saves when disk space is low. Audio transcripts and detected screen text stay for 48 hours from capture." />
+                                            </StackPanel>
+                                        </Grid>
+                                        <Border Style="{StaticResource Hearly.RowDivider}" />
+                                        <Grid Margin="16,14">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                            <Ellipse Width="8" Height="8" Fill="{StaticResource Hearly.Capture}" VerticalAlignment="Top" Margin="2,5,14,0" />
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Recording indicator" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Text="An amber dot always means Hearly is recording. Amber is used for nothing else." />
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Style="{StaticResource Hearly.SectionLabel}" Text="Visual questions" />
+                                <Border Style="{StaticResource Hearly.Card}">
+                                    <Grid Margin="16,14">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,16,0">
+                                            <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Send selected images for visual answers" />
+                                            <TextBlock Style="{StaticResource Hearly.RowText}" Text="Hearly can send the window image you ask about or a matching recent screenshot directly to OpenAI Sol, along with your question and relevant text." />
+                                        </StackPanel>
+                                        <CheckBox x:Name="ScreenImageUploadToggle" Grid.Column="1" VerticalAlignment="Center"
+                                            IsChecked="{Binding AllowVisualUploads, Mode=TwoWay}"
+                                            AutomationProperties.Name="Send selected images for visual answers" />
+                                    </Grid>
+                                </Border>
+
+                                <TextBlock Style="{StaticResource Hearly.SectionLabel}" Text="Permissions" />
+                                <Border Style="{StaticResource Hearly.Card}">
+                                    <Grid Margin="16,14">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,16,0">
+                                            <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Microphone access" />
+                                            <TextBlock Style="{StaticResource Hearly.RowText}" Text="Windows controls whether desktop apps can use the microphone." />
+                                        </StackPanel>
+                                        <Button x:Name="OpenMicPrivacyButton" Grid.Column="1" Style="{StaticResource Hearly.SecondaryButton}"
+                                                Content="Open Windows settings" VerticalAlignment="Center" Click="OnOpenMicrophonePrivacy"
+                                                AutomationProperties.Name="Open Windows microphone privacy settings" />
+                                    </Grid>
+                                </Border>
+
+                                <TextBlock Style="{StaticResource Hearly.SectionLabel}" Text="Later" />
+                                <Border Style="{StaticResource Hearly.Card}">
+                                    <StackPanel>
+                                        <Grid Margin="16,14">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,12,0">
+                                                <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Screen annotations" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Text="Draw annotations over the active window." />
+                                            </StackPanel>
+                                            <Border Grid.Column="1" Style="{StaticResource Hearly.UnavailableChip}" Margin="0,0,10,0">
+                                                <TextBlock Style="{StaticResource Hearly.ChipText}" Text="Not available yet" />
+                                            </Border>
+                                            <CheckBox x:Name="ScreenContextToggle" Grid.Column="2" Style="{StaticResource Hearly.Switch}"
+                                                      IsChecked="False" IsEnabled="False" Tag="Unavailable"
+                                                      AutomationProperties.Name="Screen context, not available yet" />
+                                        </Grid>
+                                        <Border Style="{StaticResource Hearly.RowDivider}" />
+                                        <Grid Margin="16,14">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,12,0">
+                                                <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Keep conversation history" />
+                                                <TextBlock Style="{StaticResource Hearly.RowText}" Text="Conversations are not stored after Hearly closes." />
+                                            </StackPanel>
+                                            <Border Grid.Column="1" Style="{StaticResource Hearly.UnavailableChip}" Margin="0,0,10,0">
+                                                <TextBlock Style="{StaticResource Hearly.ChipText}" Text="Not available yet" />
+                                            </Border>
+                                            <CheckBox x:Name="HistoryToggle" Grid.Column="2" Style="{StaticResource Hearly.Switch}"
+                                                      IsChecked="False" IsEnabled="False" Tag="Unavailable"
+                                                      AutomationProperties.Name="Keep conversation history, not available yet" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Apps: content supplied by the host (Hearly.App) -->
+                            <StackPanel x:Name="AppsPage" Visibility="Collapsed">
+                                <ContentControl x:Name="AppsPageHost" Focusable="False" />
+                            </StackPanel>
+
+                            <!-- About -->
+                            <StackPanel x:Name="AboutPage" Visibility="Collapsed">
+                                <Border Style="{StaticResource Hearly.Card}" Margin="0,20,0,0">
+                                    <Grid Margin="18">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                        <Border Width="56" Height="56" CornerRadius="13" BorderBrush="#1AFFFFFF" BorderThickness="1">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                    <GradientStop Color="#262C2A" Offset="0" />
+                                                    <GradientStop Color="#0B0E0D" Offset="1" />
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                            <Image Source="{StaticResource Hearly.SignalMark}" Width="40" Height="40" RenderOptions.BitmapScalingMode="HighQuality" />
+                                        </Border>
+                                        <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="Hearly for Windows" FontFamily="{StaticResource Hearly.FontDisplay}" FontSize="17"
+                                                       FontWeight="SemiBold" Foreground="{StaticResource Hearly.TextPrimary}" />
+                                            <TextBlock x:Name="VersionText" Style="{StaticResource Hearly.RowText}" Text="{Binding VersionText}" />
+                                            <TextBlock Style="{StaticResource Hearly.RowText}" Text="Listens, watches and teaches back." />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <TextBlock Style="{StaticResource Hearly.SectionLabel}" Text="This build" />
+                                <Border Style="{StaticResource Hearly.Card}">
+                                    <StackPanel Margin="16,14">
+                                        <TextBlock Style="{StaticResource Hearly.RowText}" Margin="0"
+                                                   Text="Foundation preview. Answers are labeled when they are simulated. Speech recognition, AI answers and voice replies are not connected yet." />
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Style="{StaticResource Hearly.SectionLabel}" Text="Acknowledgements" />
+                                <Border Style="{StaticResource Hearly.Card}">
+                                    <StackPanel Margin="16,14">
+                                        <TextBlock Style="{StaticResource Hearly.RowTitle}" Text="Clicky for Windows" />
+                                        <TextBlock Style="{StaticResource Hearly.RowText}"
+                                                   Text="Parts of Hearly are adapted from Clicky (Farza) and its Windows ports by EmreYZ and the Clicky for Windows contributors, used under the MIT License." />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </ScrollViewer>
+
+                    <!-- Footer -->
+                    <Border Grid.Row="2" BorderBrush="{StaticResource Hearly.Hairline}" BorderThickness="0,1,0,0" Padding="24,12,16,14">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Ellipse x:Name="DirtyDot" Width="6" Height="6" Margin="0,0,8,0" Fill="{StaticResource Hearly.TextSecondary}"
+                                         Visibility="{Binding IsDirty, Converter={StaticResource BoolToVisibility}}" />
+                                <TextBlock x:Name="StatusText" FontFamily="{StaticResource Hearly.FontSmall}" FontSize="12"
+                                           Text="{Binding StatusLine, Mode=OneWay}"
+                                           TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Polite">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{StaticResource Hearly.TextTertiary}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding HasErrorNotice}" Value="True">
+                                                    <Setter Property="Foreground" Value="{StaticResource Hearly.Danger}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
+                            <Button x:Name="CancelButton" Grid.Column="1" Style="{StaticResource Hearly.SecondaryButton}" Margin="0,0,8,0"
+                                    Content="Cancel" Click="OnCancelClick" ToolTip="Esc" />
+                            <Button x:Name="SaveButton" Grid.Column="2" Style="{StaticResource Hearly.PrimaryButton}"
+                                    Content="Save" Click="OnSaveClick" IsEnabled="{Binding IsDirty}" ToolTip="Ctrl+S" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

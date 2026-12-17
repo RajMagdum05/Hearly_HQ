@@ -1,0 +1,122 @@
+{
+ "en_10s": {
+  "lang": "en",
+  "target_s": 10,
+  "speech_s": 5.1,
+  "text": "Today we will learn how a sliding window works in an array problem."
+ },
+ "en_15s": {
+  "lang": "en",
+  "target_s": 15,
+  "speech_s": 11.2,
+  "text": "Today we will learn how a sliding window works in an array problem. First, we keep two pointers, one at the start and one at the end of the window."
+ },
+ "en_20s": {
+  "lang": "en",
+  "target_s": 20,
+  "speech_s": 17.8,
+  "text": "Today we will learn how a sliding window works in an array problem. First, we keep two pointers, one at the start and one at the end of the window. At every step we add the new element on the right and remove the old element on the left."
+ },
+ "en_25s": {
+  "lang": "en",
+  "target_s": 25,
+  "speech_s": 24.7,
+  "text": "Today we will learn how a sliding window works in an array problem. First, we keep two pointers, one at the start and one at the end of the window. At every step we add the new element on the right and remove the old element on the left. Let us take an example array with the numbers four, one, three, seven, and two."
+ },
+ "en_30s": {
+  "lang": "en",
+  "target_s": 30,
+  "speech_s": 26.5,
+  "text": "Today we will learn how a sliding window works in an array problem. First, we keep two pointers, one at the start and one at the end of the window. At every step we add the new element on the right and remove the old element on the left. This way we never recompute the sum from scratch, so the time complexity drops from order n squared to order n."
+ },
+ "hi_10s": {
+  "lang": "hi",
+  "target_s": 10,
+  "speech_s": 5.2,
+  "text": "आज हम सीखेंगे कि ऐरे में स्लाइडिंग विंडो कैसे काम करती है।"
+ },
+ "hi_15s": {
+  "lang": "hi",
+  "target_s": 15,
+  "speech_s": 13.0,
+  "text": "आज हम सीखेंगे कि ऐरे में स्लाइडिंग विंडो कैसे काम करती है। सबसे पहले हम दो पॉइंटर रखते हैं, एक विंडो की शुरुआत में और दूसरा उसके अंत में।"
+ },
+ "hi_20s": {
+  "lang": "hi",
+  "target_s": 20,
+  "speech_s": 19.0,
+  "text": "आज हम सीखेंगे कि ऐरे में स्लाइडिंग विंडो कैसे काम करती है। सबसे पहले हम दो पॉइंटर रखते हैं, एक विंडो की शुरुआत में और दूसरा उसके अंत में। तीन आकार की विंडो के लिए पहला जोड़ आठ है और अगला जोड़ ग्यारह है।"
+ },
+ "hi_25s": {
+  "lang": "hi",
+  "target_s": 25,
+  "speech_s": 21.2,
+  "text": "आज हम सीखेंगे कि ऐरे में स्लाइडिंग विंडो कैसे काम करती है। सबसे पहले हम दो पॉइंटर रखते हैं, एक विंडो की शुरुआत में और दूसरा उसके अंत में। हर कदम पर हम दाईं ओर से नया तत्व जोड़ते हैं और बाईं ओर से पुराना तत्व हटा देते हैं।"
+ },
+ "hi_30s": {
+  "lang": "hi",
+  "target_s": 30,
+  "speech_s": 29.5,
+  "text": "आज हम सीखेंगे कि ऐरे में स्लाइडिंग विंडो कैसे काम करती है। सबसे पहले हम दो पॉइंटर रखते हैं, एक विंडो की शुरुआत में और दूसरा उसके अंत में। हर कदम पर हम दाईं ओर से नया तत्व जोड़ते हैं और बाईं ओर से पुराना तत्व हटा देते हैं। चलिए एक उदाहरण लेते हैं, जिसमें संख्याएँ चार, एक, तीन, सात और दो हैं।"
+ },
+ "mr_10s": {
+  "lang": "mr",
+  "target_s": 10,
+  "speech_s": 5.8,
+  "text": "आज आपण शिकणार आहोत की ॲरेमध्ये स्लाइडिंग विंडो कसे काम करते."
+ },
+ "mr_15s": {
+  "lang": "mr",
+  "target_s": 15,
+  "speech_s": 13.2,
+  "text": "आज आपण शिकणार आहोत की ॲरेमध्ये स्लाइडिंग विंडो कसे काम करते. सर्वप्रथम आपण दोन पॉइंटर ठेवतो, एक विंडोच्या सुरुवातीला आणि दुसरा शेवटाला."
+ },
+ "mr_20s": {
+  "lang": "mr",
+  "target_s": 20,
+  "speech_s": 19.5,
+  "text": "आज आपण शिकणार आहोत की ॲरेमध्ये स्लाइडिंग विंडो कसे काम करते. सर्वप्रथम आपण दोन पॉइंटर ठेवतो, एक विंडोच्या सुरुवातीला आणि दुसरा शेवटाला. प्रत्येक वेळी विंडो सरकवल्यानंतर कमाल मूल्य अपडेट करायला विसरू नका."
+ },
+ "mr_25s": {
+  "lang": "mr",
+  "target_s": 25,
+  "speech_s": 21.0,
+  "text": "आज आपण शिकणार आहोत की ॲरेमध्ये स्लाइडिंग विंडो कसे काम करते. सर्वप्रथम आपण दोन पॉइंटर ठेवतो, एक विंडोच्या सुरुवातीला आणि दुसरा शेवटाला. प्रत्येक पायरीवर आपण उजवीकडून नवीन घटक जोडतो आणि डावीकडून जुना घटक काढून टाकतो."
+ },
+ "mr_30s": {
+  "lang": "mr",
+  "target_s": 30,
+  "speech_s": 28.7,
+  "text": "आज आपण शिकणार आहोत की ॲरेमध्ये स्लाइडिंग विंडो कसे काम करते. सर्वप्रथम आपण दोन पॉइंटर ठेवतो, एक विंडोच्या सुरुवातीला आणि दुसरा शेवटाला. प्रत्येक पायरीवर आपण उजवीकडून नवीन घटक जोडतो आणि डावीकडून जुना घटक काढून टाकतो. चला एक उदाहरण घेऊया, ज्यामध्ये संख्या चार, एक, तीन, सात आणि दोन आहेत."
+ },
+ "hg_10s": {
+  "lang": "hg",
+  "target_s": 10,
+  "speech_s": 5.5,
+  "text": "Toh guys, aaj hum dekhenge ki sliding window kaise kaam karti hai."
+ },
+ "hg_15s": {
+  "lang": "hg",
+  "target_s": 15,
+  "speech_s": 12.4,
+  "text": "Toh guys, aaj hum dekhenge ki sliding window kaise kaam karti hai. Sabse pehle hum do pointers rakhte hain, ek window ke start mein aur ek end mein."
+ },
+ "hg_20s": {
+  "lang": "hg",
+  "target_s": 20,
+  "speech_s": 18.0,
+  "text": "Toh guys, aaj hum dekhenge ki sliding window kaise kaam karti hai. Sabse pehle hum do pointers rakhte hain, ek window ke start mein aur ek end mein. Window size three ke liye pehla sum eight hai aur next sum eleven hai."
+ },
+ "hg_25s": {
+  "lang": "hg",
+  "target_s": 25,
+  "speech_s": 20.4,
+  "text": "Toh guys, aaj hum dekhenge ki sliding window kaise kaam karti hai. Sabse pehle hum do pointers rakhte hain, ek window ke start mein aur ek end mein. Har step par hum right side se naya element add karte hain aur left side se purana element remove kar dete hain."
+ },
+ "hg_30s": {
+  "lang": "hg",
+  "target_s": 30,
+  "speech_s": 28.1,
+  "text": "Toh guys, aaj hum dekhenge ki sliding window kaise kaam karti hai. Sabse pehle hum do pointers rakhte hain, ek window ke start mein aur ek end mein. Har step par hum right side se naya element add karte hain aur left side se purana element remove kar dete hain. Chalo ek example lete hain, jisme numbers hain four, one, three, seven aur two."
+ }
+}

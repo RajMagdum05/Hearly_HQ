@@ -1,0 +1,53 @@
+{ "case": "scene-7", "note": "Scene 7's own content and lines (default picks: 2, already counted, 17 then 14), written in the lesson format, to compare the engine with the reference drawing.",
+ "turns": [
+ { "question": "Quiz me on this part.", "source": "from 09:12 to 12:40 · what you watched", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Quiz · sliding window", "beats": [ { "id": "b1", "evidence": ["window_box", "row_values"], "segments": [
+   { "say": "Three quick ones, from the part you just watched.", "actions": [
+     { "op": "show", "id": "sub", "kind": "label", "content": "only what you just watched", "role": "note" },
+     { "op": "show", "id": "qs", "kind": "dots", "content": ["1", "2", "3"], "right_of": "sub" } ] },
+   { "say": "One. The box moves right. Which value leaves?", "actions": [
+     { "op": "show", "id": "q1", "kind": "question", "content": "Q1 | The box moves right. / Which value leaves?" },
+     { "op": "show", "id": "nums", "kind": "row", "content": ["2", "4", "3", "5"], "end": "open" },
+     { "op": "frame", "id": "win", "row": "nums", "range": [0, 2], "label": "→" } ] } ] } ] } },
+ { "question": "2 leaves.", "source": "from 09:12 to 12:40 · what you watched", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Quiz · sliding window", "beats": [ { "id": "b2", "evidence": ["window_box"], "segments": [
+   { "say": "Yes, 2. It’s at the left edge, so it leaves.", "actions": [
+     { "op": "check", "object": "q1" },
+     { "op": "move", "id": "win", "range": [1, 3] },
+     { "op": "note", "object": "nums:0", "text": "leaves", "role": "out" },
+     { "op": "note", "object": "nums:3", "text": "joins", "role": "in" },
+     { "op": "show", "id": "edge", "kind": "label", "content": "the left edge always leaves", "role": "focus" } ] } ] } ] } },
+ { "question": "", "source": "question 2", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Q2", "beats": [ { "id": "b3", "evidence": [], "segments": [
+   { "say": "Two. Why don’t 4 and 3 need any update?", "actions": [
+     { "op": "show", "id": "q2", "kind": "question", "content": "Q2 | Why don’t 4 and 3 / need an update?" },
+     { "op": "show", "id": "old", "kind": "sum", "content": "old = 2 + 4 + 3" },
+     { "op": "show", "id": "new", "kind": "sum", "content": "new = 4 + 3 + 5" } ] } ] } ] } },
+ { "question": "They were already counted.", "source": "question 2", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Q2", "beats": [ { "id": "b4", "evidence": [], "segments": [
+   { "say": "Exactly. The old sum already counts them, so they stay.", "actions": [
+     { "op": "check", "object": "q2" },
+     { "op": "box", "object": "old", "range": [1, 2], "role": "good", "label": "in both, already counted" },
+     { "op": "show", "id": "edges", "kind": "label", "content": "only the edges change", "role": "focus" } ] } ] } ] } },
+ { "question": "", "source": "question 3 · new numbers", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Q3", "beats": [ { "id": "b5", "evidence": [], "segments": [
+   { "say": "Three, new numbers. The old sum is 11.", "actions": [
+     { "op": "show", "id": "q3", "kind": "question", "content": "Q3 | new numbers", "role": "note" },
+     { "op": "show", "id": "os", "kind": "heading", "content": "old sum = 11" } ] },
+   { "say": "A 3 leaves and a 6 enters. What’s the new sum?", "actions": [
+     { "op": "show", "id": "lv", "kind": "label", "content": "3 leaves,  6 enters" },
+     { "op": "show", "id": "eq", "kind": "equation", "content": "11 − 3 + 6 = ?" } ] } ] } ] } },
+ { "question": "17.", "source": "question 3 · new numbers", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Q3", "beats": [ { "id": "b6", "evidence": [], "segments": [
+   { "say": "You counted the 6 coming in. Let’s look at the 3 that just left.", "actions": [
+     { "op": "note", "object": "eq", "text": "17", "role": "out" },
+     { "op": "circle", "object": "eq:− 3", "role": "out", "label": "missed this step" } ] },
+   { "say": "The 11 had that 3 inside it. Take it out first: 11 − 3 is 8.", "actions": [
+     { "op": "show", "id": "bag", "kind": "take", "content": "11 | 3 | 8" } ] },
+   { "say": "Now try again. 8, then the 6 comes in.", "actions": [
+     { "op": "show", "id": "eq2", "kind": "equation", "content": "8 + 6 = ?" } ] } ] } ] } },
+ { "question": "14.", "source": "question 3 · new numbers", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Q3", "beats": [ { "id": "b7", "evidence": [], "segments": [
+   { "say": "14. That’s it.", "actions": [
+     { "op": "note", "object": "eq2", "text": "14", "role": "good" },
+     { "op": "check", "object": "eq2" } ] } ] } ] } },
+ { "question": "", "source": "how you did", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "How you did", "beats": [ { "id": "b8", "evidence": [], "segments": [
+   { "say": "2 of 3 first time, and you fixed the last one yourself.", "actions": [
+     { "op": "show", "id": "sc", "kind": "score", "content": ["✓ Q1 · which value leaves", "✓ Q2 · why the middle stays", "✓ Q3 · new numbers"] },
+     { "op": "show", "id": "fix", "kind": "label", "content": "Q3 fixed on your second try", "role": "good" },
+     { "op": "show", "id": "nx", "kind": "label", "content": "next: maximum window sum", "role": "focus" } ] },
+   { "say": "The lecture is paused at 12:40. Pick up whenever you’re ready.", "actions": [
+     { "op": "show", "id": "go", "kind": "button", "content": "▶  resume at 12:40" } ] } ] } ] } } ] }

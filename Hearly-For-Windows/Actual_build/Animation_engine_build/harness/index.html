@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearly engine harness</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--blue:#3a56d4;--line:#d8d5cd;--mute:#5b5c63}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f2ee;color:#1b1c22;font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:1300px;margin:0 auto;padding:14px 16px 40px}
+.stage{border-radius:18px;overflow:hidden;background:#e2dccf}
+svg#s{display:block;width:100%;height:auto;user-select:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button,select{font:600 14px system-ui;min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff;min-width:96px}
+input[type=range]{flex:1;accent-color:var(--blue)}
+#tm{font:600 13px ui-monospace,monospace;color:var(--mute);width:7em;text-align:end}
+pre{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:12px;white-space:pre-wrap;max-height:320px;overflow:auto}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+h3{margin:14px 0 6px;font-size:14px}
+.ok{color:#2b8a3e}.bad{color:#d6402f}
+</style>
+</head>
+<body>
+<main>
+<div class="bar">
+ <button id="prev">◀</button><select id="pick"></select><button id="next">▶</button>
+ <button id="pgPrev" title="Previous page">⏮ page</button><button class="pri" id="play">Play</button><button id="pgNext" title="Next page">page ⏭</button><button id="replay">Replay</button>
+ <select id="voice" aria-label="Voice"><option value="">no voice · estimated times</option><option value="chatterbox">Chatterbox voice (main)</option><option value="kokoro">Kokoro voice (fallback)</option><option value="win">Windows voice (last resort)</option></select>
+ <span id="verdict"></span>
+</div>
+<div class="stage"><svg id="s" viewBox="0 0 1600 1000"></svg></div>
+<div class="bar"><input id="rng" type="range" min="0" max="10" step="0.01" value="0" aria-label="Time"><span id="tm">0.0 s</span></div>
+<div class="cols">
+ <div><h3>Checks</h3><pre id="checks"></pre></div>
+ <div><h3>Timeline</h3><pre id="tl"></pre></div>
+</div>
+<h3>Model output</h3><pre id="raw"></pre>
+</main>
+<script src="engine.js"></script>
+<script src="runs.js"></script>
+<script src="voice/win.js" onerror="0"></script>
+<script src="voice/chatterbox.js" onerror="0"></script>
+<script src="voice/kokoro.js" onerror="0"></script>
+<script>
+const $ = id => document.getElementById(id);
+const eng = new Hearly.Engine($("s")); window.__eng = eng;
+let t = 0, playing = false, last = 0, cur = null;
+const RUNS = window.RUNS || [];
+RUNS.forEach((r, i) => { const o = document.createElement('option'); o.value = i; o.textContent = r.name; $('pick').appendChild(o); });
+
+function checkRun(run) {
+  const known = new Map(); const out = [];
+  let allValid = true;
+  run.turns.forEach((tu, i) => {
+    const rep = Hearly.validateLesson(tu.lesson, { known, targets: Object.keys(run.scenario.targets), evidence: run.scenario.evidence });
+    allValid = allValid && rep.valid;
+    out.push(`turn ${i + 1}: ${rep.valid ? 'valid' : 'INVALID'} · ${rep.segments} lines · ${rep.actions} actions · ops ${JSON.stringify(rep.ops)}`);
+    rep.errors.forEach(e => out.push('  error: ' + e)); rep.warnings.forEach(e => out.push('  warn: ' + e));
+    // carry object ids into the next turn
+    const COUNTED = ['row', 'timeline', 'list', 'steps', 'columns'];
+    tu.lesson.beats.forEach(b => b.segments.forEach(s => s.actions.forEach(a => {
+      if (!((a.op === 'show' || a.op === 'frame') && a.id)) return;
+      const n = a.op === 'show' && COUNTED.includes(a.kind) && Array.isArray(a.content) ? a.content.length : -1;
+      known.set(a.id, n);
+      // a continuation adds its parts to the object it continues (as the validator does within one turn)
+      if (a.op === 'show' && a.row && a.kind !== 'walk' && known.has(a.row)) known.set(a.row, n >= 0 && known.get(a.row) >= 0 ? known.get(a.row) + n : -1);
+    })));
+  });
+  return { allValid, text: out.join('\n') };
+}
+
+// ---- voice: the audio of the line being spoken sets the clock
+const AUD = new Map();
+let voiceLine = null;
+// the chosen voice first; any line it has no audio for falls back to the next voice in the order
+const VOICE_ORDER = ['chatterbox', 'kokoro', 'win'];
+const voiceMap = () => {
+  const v = $('voice').value, V = window.VOICE || {};
+  if (!v) return undefined;
+  const chain = VOICE_ORDER.slice(VOICE_ORDER.indexOf(v)).filter(k => V[k]);
+  if (!chain.length) return undefined;
+  return Object.assign({}, ...chain.reverse().map(k => V[k]));
+};
+function audioFor(src) { let a = AUD.get(src); if (!a) { a = new Audio(src); a.preload = 'auto'; AUD.set(src, a); } return a; }
+function stopVoice() { for (const a of AUD.values()) if (!a.paused) a.pause(); voiceLine = null; }
+function lineAt(x) { const L = (window.__info?.lines || []); for (const l of L) if (l.src && x >= l.start && x < l.end) return l; return null; }
+// drift between the clock and the audio, for the check
+window.__drift = [];
+
+async function load(i) {
+  stopVoice();
+  cur = RUNS[i]; $('pick').value = i;
+  await Promise.all(['400 26px Kalam', '700 26px Kalam', '600 30px Caveat'].map(f => document.fonts.load(f))); await document.fonts.ready;
+  const vm = voiceMap();
+  const info = eng.load(cur, vm);
+  if (vm) info.lines.forEach(l => l.src && audioFor(l.src));
+  const chk = checkRun(cur);
+  $('rng').max = info.T; t = 0; playing = false;
+  $('checks').textContent = chk.text + `\n\nplayback: ${info.actions} actions drawn, ${info.pages} page(s), ${info.overflowPages} overflow page(s)` +
+    (info.skipped.length ? '\nskipped:\n  ' + info.skipped.join('\n  ') : '\nskipped: none') + (info.branches.length ? '\n' + info.branches.join('\n') : '');
+  $('tl').textContent = info.timeline.map(x => x.t.toFixed(1).padStart(5) + '  ' + x.what).join('\n');
+  $('raw').textContent = cur.turns.map((tu, k) => `turn ${k + 1} · ${tu.question}\n` + JSON.stringify(tu.lesson, null, 1)).join('\n\n');
+  $('verdict').innerHTML = chk.allValid && !info.skipped.length ? '<b class="ok">valid · all actions drawn</b>' : '<b class="bad">check the notes below</b>';
+  window.__info = { ...info, valid: chk.allValid, checks: chk.text };
+  draw();
+  return window.__info;
+}
+function draw() { eng.render(t); $('rng').value = t; $('tm').textContent = t.toFixed(1) + ' / ' + eng.T.toFixed(1) + ' s'; $('play').textContent = playing ? 'Pause' : 'Play'; }
+function frame(now) {
+  if (!playing) return;
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const l = lineAt(t);
+  if (l !== voiceLine) { if (voiceLine) audioFor(voiceLine.src).pause(); voiceLine = l; if (l) { const a = audioFor(l.src); a.currentTime = Math.max(0, t - l.start); a.play().catch(() => {}); } }
+  if (l) {
+    const a = audioFor(l.src);
+    // while its audio runs, the line's own clock is the audio's position
+    if (!a.paused && a.currentTime > 0) { const vt = l.start + a.currentTime; if (a.currentTime > 0.3) window.__drift.push(+(t + dt - vt).toFixed(3)); t = Math.max(t, vt); } else t += dt;
+    if (a.ended) t = Math.max(t, l.end);
+  } else t += dt;
+  if (t >= eng.T) { t = eng.T; playing = false; stopVoice(); }
+  draw(); if (playing) requestAnimationFrame(frame);
+}
+function play() { if (t >= eng.T) t = 0; playing = true; last = performance.now(); requestAnimationFrame(frame); }
+function pause() { playing = false; stopVoice(); draw(); }
+function jump(x) { const was = playing; stopVoice(); t = Math.max(0, Math.min(eng.T, x)); draw(); if (was) play(); }
+$('play').onclick = () => { if (playing) pause(); else play(); };
+$('replay').onclick = () => { stopVoice(); t = 0; play(); };
+$('pgPrev').onclick = () => { const P = window.__info?.pageStarts || [0]; const k = P.filter(p => p < t - 0.6).pop(); jump(k ?? 0); };
+$('pgNext').onclick = () => { const P = window.__info?.pageStarts || []; const k = P.find(p => p > t + 0.05); if (k !== undefined) jump(k); };
+$('voice').onchange = () => load(+$('pick').value);
+$('rng').oninput = e => { pause(); t = +e.target.value; draw(); };
+$('pick').onchange = e => load(+e.target.value);
+$('prev').onclick = () => load((+$('pick').value - 1 + RUNS.length) % RUNS.length);
+$('next').onclick = () => load((+$('pick').value + 1) % RUNS.length);
+window.__load = async name => load(Math.max(0, RUNS.findIndex(r => r.name === name)));
+window.__seek = x => { pause(); t = x; draw(); };
+window.__voice = v => { $('voice').value = v; return load(+$('pick').value); };
+window.__play = () => play();
+window.__pause = () => pause();
+window.__t = () => t;
+window.__runs = () => RUNS.map(r => r.name);
+const q = new URLSearchParams(location.search).get('run');
+load(q ? Math.max(0, RUNS.findIndex(r => r.name === q)) : 0).then(() => { if (!q) play(); });
+</script>
+</body>
+</html>

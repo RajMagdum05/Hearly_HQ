@@ -1,0 +1,19 @@
+{
+  "name": "hearly-animation-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --format=iife --global-name=Hearly --outfile=harness/engine.js --target=es2022",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.0",
+    "pngjs": "7.0.0",
+    "ssim.js": "5.0.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

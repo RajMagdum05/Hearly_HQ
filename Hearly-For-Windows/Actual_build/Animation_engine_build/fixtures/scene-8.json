@@ -1,0 +1,37 @@
+{ "case": "scene-8", "note": "Scene 8's own content and lines (defaults: Mira volunteered, you take QA), written in the lesson format, to compare the engine with the reference drawing.",
+ "turns": [
+ { "question": "What do I need to remember from this meeting?", "source": "whole call · 14:03 to 14:31", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Release sync · recap", "beats": [ { "id": "b1", "evidence": [], "segments": [
+   { "say": "Invitations ship Friday, and export waits for QA sign-off.", "actions": [
+     { "op": "show", "id": "gist", "kind": "lead", "content": "Invitations ship Friday. Export waits on QA." },
+     { "op": "show", "id": "dec", "kind": "recap", "role": "focus", "content": ["DECISIONS", "Invitations → Friday release | | | 14:09", "Export → waiting on QA sign-off | | | 14:09"] } ] },
+   { "say": "Two actions, and neither is on you.", "actions": [
+     { "op": "show", "id": "act", "kind": "recap", "role": "good", "content": ["ACTIONS", "Release notes | Mira | | 14:15", "Login timeout fix | Leo + Mira | tomorrow am | 14:17"] } ] },
+   { "say": "One thing is still open: nobody owns the QA sign-off.", "actions": [
+     { "op": "show", "id": "open", "kind": "recap", "role": "out", "content": ["OPEN QUESTIONS", "QA sign-off for export | owner unassigned", "Export ship date | | not set"] } ] },
+   { "say": "The rest was discussion, not decisions.", "actions": [
+     { "op": "show", "id": "rest", "kind": "label", "content": ["discussed, not decided:", "dark mode for settings, avatar crop"], "role": "note" } ] } ] } ] } },
+ { "question": "Wait, did I say I’d do the release notes?", "source": "evidence · release notes", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Release notes", "beats": [ { "id": "b2", "evidence": [], "segments": [
+   { "say": "No. Mira volunteered at 14:15.", "actions": [
+     { "op": "show", "id": "ww", "kind": "label", "content": "what was said, word for word", "role": "note" },
+     { "op": "show", "id": "you", "kind": "said", "content": "14:14 · You | “What format are the notes this time?”" },
+     { "op": "note", "object": "you", "text": "a question, not a promise" },
+     { "op": "show", "id": "mira", "kind": "said", "content": "14:15 · Mira | “I’ll write them, same format as last time.”" },
+     { "op": "box", "object": "mira", "role": "focus" },
+     { "op": "show", "id": "own", "kind": "label", "content": "owner: Mira, in her own words", "role": "good" },
+     { "op": "check", "object": "own" } ] },
+   { "say": "You asked about the format just before. That’s probably why it stuck.", "actions": [
+     { "op": "show", "id": "notyours", "kind": "heading", "content": "not on your list", "role": "focus" } ] } ] } ] } },
+ { "question": "And who’s chasing QA?", "source": "evidence · QA sign-off", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "QA sign-off", "beats": [ { "id": "b3", "evidence": [], "segments": [
+   { "say": "Nobody agreed to. Asha said someone should check with QA.", "actions": [
+     { "op": "show", "id": "asha", "kind": "said", "content": "14:10 · Asha | “Someone should check with QA on export.”" },
+     { "op": "box", "object": "asha", "role": "focus" } ] },
+   { "say": "No name came after, so it stays owner unassigned.", "actions": [
+     { "op": "show", "id": "gap", "kind": "said", "content": "14:10 → 14:31 | no name came after", "role": "note" },
+     { "op": "show", "id": "cut", "kind": "rule" },
+     { "op": "show", "id": "un", "kind": "heading", "content": "owner unassigned", "role": "out" } ] },
+   { "say": "Do you want it?", "actions": [
+     { "op": "show", "id": "want", "kind": "label", "content": "do you want it?", "role": "focus" } ] } ] } ] } },
+ { "question": "I’ll take it.", "source": "evidence · QA sign-off", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "QA sign-off", "beats": [ { "id": "b4", "evidence": [], "segments": [
+   { "say": "Okay. It’s yours, marked as added after the call, not decided in it.", "actions": [
+     { "op": "show", "id": "mine", "kind": "heading", "content": "owner: you", "role": "good" },
+     { "op": "show", "id": "when", "kind": "label", "content": ["added 14:33, after the call", "not decided in it"], "role": "note" } ] } ] } ] } } ] }

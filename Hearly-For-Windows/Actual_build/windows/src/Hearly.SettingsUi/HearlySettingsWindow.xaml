@@ -1,0 +1,19 @@
+<Window x:Class="Hearly.SettingsUi.HearlySettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Hearly Settings"
+        Width="800" Height="580" MinWidth="560" MinHeight="460"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="CanResize" WindowStartupLocation="CenterScreen"
+        ShowInTaskbar="True" UseLayoutRounding="True">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" ResizeBorderThickness="10" GlassFrameThickness="0" CornerRadius="0" />
+    </WindowChrome.WindowChrome>
+    <!-- The 12 DIP margin holds the e2 shadow (§5): drawn once on the panel, not per element. -->
+    <Border x:Name="ShadowHost" Margin="12">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="24" ShadowDepth="8" Direction="270" Opacity="0.35" Color="Black" />
+        </Border.Effect>
+        <ContentPresenter x:Name="ViewHost" />
+    </Border>
+</Window>

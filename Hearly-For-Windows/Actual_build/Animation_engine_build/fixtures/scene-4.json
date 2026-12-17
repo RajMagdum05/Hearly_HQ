@@ -1,0 +1,62 @@
+{ "case": "scene-4", "note": "Scene 4's own content and lines, written in the lesson format, to compare the engine with the reference drawing.",
+ "turns": [
+ { "question": "Earlier, why did she put that check at the top, when she drew the stairs?", "source": "searched this lecture · 0:00 to 38:10", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Looking back", "beats": [ { "id": "b1", "evidence": ["18:42"], "segments": [
+   { "say": "You mean the staircase example at 18:42, countdown of 3.", "actions": [
+     { "op": "show", "id": "src", "kind": "label", "content": "her words + her slides, this lecture", "role": "note" },
+     { "op": "show", "id": "hits", "kind": "hits", "content": ["18:42 | “…like walking down stairs” | slide 9 · stairs drawing kept", "18:51 | “we need somewhere to stop” | 9 s later · same example", "24:10 | folder diagram | has a check too · no stairs"] },
+     { "op": "box", "object": "hits", "range": [0,1], "role": "focus", "on": "staircase" },
+     { "op": "strike", "object": "hits:2", "label": "not this one" } ] },
+   { "say": "The check gives the last call a way to finish.", "actions": [
+     { "op": "show", "id": "match", "kind": "heading", "content": "match: the staircase, 18:42", "role": "focus" },
+     { "op": "check", "object": "match" },
+     { "op": "show", "id": "kept", "kind": "label", "content": "her drawing and her words", "role": "note" } ] },
+   { "say": "Each call takes one step down: 3, then 2, then 1.", "actions": [
+     { "op": "page", "title": "countdown(3)", "label": "from lecture 18:42 · countdown(3)" },
+     { "op": "show", "id": "code", "kind": "code", "content": ["if n == 0: return", "print(n)", "countdown(n − 1)"] },
+     { "op": "show", "id": "st", "kind": "stairs", "content": ["3","2","1","0"] },
+     { "op": "note", "object": "st:0", "text": "print 3", "role": "focus", "on": "step" },
+     { "op": "note", "object": "st:1", "text": "print 2", "role": "focus", "on": "2," },
+     { "op": "note", "object": "st:2", "text": "print 1", "role": "focus", "on": "1." } ] },
+   { "say": "At 0 the check is true, so that call stops instead of stepping again.", "actions": [
+     { "op": "highlight", "object": "code:0", "role": "in", "on": "check" },
+     { "op": "show", "id": "chk", "kind": "label", "right_of": "code:0", "content": "← the check", "role": "in" },
+     { "op": "note", "object": "st", "text": "at 0: n == 0, stop", "role": "in" },
+     { "op": "cross", "object": "st:3", "on": "stops" },
+     { "op": "show", "id": "down", "kind": "label", "content": "down: 3 → 2 → 1 → 0", "role": "focus" } ] },
+   { "say": "Then each call returns, back up the same stairs.", "actions": [
+     { "op": "connect", "from": "st:3", "to": "st:2", "on": "returns" },
+     { "op": "connect", "from": "st:2", "to": "st:1" },
+     { "op": "connect", "from": "st:1", "to": "st:0" },
+     { "op": "show", "id": "up", "kind": "label", "content": "back up: return, return, return", "role": "in" },
+     { "op": "show", "id": "last", "kind": "heading", "content": "the check is the last step" },
+     { "op": "underline", "object": "last", "role": "focus" } ] } ] } ] } },
+ { "question": "But why at the top? Couldn’t the check go after the call?", "source": "your follow-up", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Check at the bottom?", "beats": [ { "id": "b2", "evidence": [], "segments": [
+   { "say": "If the call comes first, it steps again before it ever checks.", "actions": [
+     { "op": "show", "id": "code2", "kind": "code", "content": ["print(n)", "countdown(n − 1)", "if n == 0: return"] },
+     { "op": "show", "id": "run", "kind": "stairs", "content": ["3","2","1","0"] },
+     { "op": "show", "id": "first", "kind": "label", "right_of": "code2:1", "content": "← goes first", "role": "out" },
+     { "op": "show", "id": "never", "kind": "label", "right_of": "code2:2", "content": "← never reached", "role": "out", "on": "checks" },
+     { "op": "circle", "object": "run:3", "role": "out" },
+     { "op": "note", "object": "run", "text": "at 0 it steps again", "role": "out" } ] },
+   { "say": "So it walks past 0 to −1, −2, and never stops.", "actions": [
+     { "op": "show", "id": "run2", "kind": "stairs", "row": "run", "content": ["−1","−2","−3"], "role": "out", "on": "past" } ] },
+   { "say": "Python gives up with a RecursionError.", "actions": [
+     { "op": "show", "id": "err", "kind": "heading", "content": "RecursionError", "role": "out" },
+     { "op": "box", "object": "err", "role": "out" },
+     { "op": "show", "id": "many", "kind": "label", "right_of": "err", "content": "too many calls", "role": "out" } ] } ] } ] } },
+ { "question": "", "source": "your turn", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Your turn", "beats": [ { "id": "b3", "evidence": [], "segments": [
+   { "say": "Your turn: countdown(2), check at the top. How many prints?", "actions": [
+     { "op": "show", "id": "q1", "kind": "label", "content": "countdown(2), check at the top", "role": "focus" },
+     { "op": "show", "id": "q2", "kind": "label", "content": "if n == 0: return · print(n) · countdown(n − 1)", "role": "note" },
+     { "op": "show", "id": "y", "kind": "stairs", "content": ["2","1","0"] },
+     { "op": "show", "id": "q", "kind": "heading", "content": "? prints", "role": "in" } ] } ] } ] } },
+ { "question": "2 prints?", "source": "your turn", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Your turn", "beats": [ { "id": "b4", "evidence": [], "segments": [
+   { "say": "Yes. It prints 2, then 1, and stops at 0 without printing.", "actions": [
+     { "op": "remove", "object": "q" },
+     { "op": "note", "object": "y:0", "text": "print 2", "role": "focus", "on": "2," },
+     { "op": "note", "object": "y:1", "text": "print 1", "role": "focus", "on": "1," },
+     { "op": "note", "object": "y:2", "text": "stop, no print", "role": "in", "on": "stops" },
+     { "op": "show", "id": "two", "kind": "heading", "content": "= 2 prints", "role": "good" },
+     { "op": "check", "object": "two" } ] },
+   { "say": "Her own wording is at 18:42 if you want to rewatch it.", "actions": [
+     { "op": "show", "id": "rew", "kind": "button", "content": "▶  rewatch 18:42" } ] } ] } ] } } ] }

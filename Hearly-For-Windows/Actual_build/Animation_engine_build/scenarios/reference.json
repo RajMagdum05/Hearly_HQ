@@ -1,0 +1,14 @@
+{
+ "scene-1": { "id": "scene-1", "windowTitle": "DSA Lecture 16 · Sliding Window Maximum", "screen": "screens/scene-1.png", "learner": "Learner", "source": "from lecture 12:04", "evidence": ["v1","t1","t2"],
+   "targets": { "nums_row": {"x":245,"y":176,"w":548,"h":66,"label":"these numbers"}, "k_label": {"x":124,"y":256,"w":85,"h":58,"label":"window size"}, "add_line": {"x":176,"y":398,"w":507,"h":55,"label":"this line"} } },
+ "scene-2": { "id": "scene-2", "windowTitle": "Lecture · Sliding Window Sum", "screen": "screens/scene-2.png", "learner": "Learner", "source": "from lecture 12:12", "evidence": ["v1","t1"],
+   "targets": { "shared_values": {"x":383,"y":206,"w":127,"h":73,"label":"already counted"}, "outgoing_2": {"x":287,"y":206,"w":31,"h":73,"label":"leaves"}, "incoming_5": {"x":575,"y":206,"w":30,"h":73,"label":"comes in"} } },
+ "scene-3": { "id": "scene-3", "windowTitle": "count.js · my-project", "screen": "screens/scene-3.png", "learner": "Developer", "source": "count.js", "evidence": ["v1"],
+   "targets": { "start_zero": {"x":322,"y":177,"w":15,"h":27,"label":"starts at 0"}, "equals_sign": {"x":398,"y":177,"w":15,"h":27,"label":"this ="}, "terminal_output": {"x":104,"y":580,"w":40,"h":119,"label":"four prints"} } },
+ "scene-4": { "id": "scene-4", "windowTitle": "Lecture · Binary search", "screen": "screens/scene-4.png", "learner": "Learner", "source": "from lecture 18:42", "evidence": ["f1","t1","t2","t3"], "targets": {} },
+ "scene-5": { "id": "scene-5", "windowTitle": "Sprint call", "screen": "screens/scene-5.png", "learner": "You", "source": "from the call 14:09", "evidence": ["t1","t2","t3","t4","t5"], "targets": {} },
+ "scene-6": { "id": "scene-6", "windowTitle": "homework.py", "screen": "screens/scene-6.png", "learner": "Learner", "source": "illustrative example", "evidence": [], "targets": {} },
+ "scene-7": { "id": "scene-7", "windowTitle": "Lecture · Sliding Window Sum", "screen": "screens/scene-7.png", "learner": "Learner", "source": "quiz · 09:12 to 12:40", "evidence": ["v1","t1","t2","t3"],
+   "targets": { "window_box": {"x":262,"y":196,"w":272,"h":96,"label":"this box"}, "row_values": {"x":280,"y":206,"w":332,"h":73,"label":"these values"} } },
+ "scene-8": { "id": "scene-8", "windowTitle": "Tasks · this week", "screen": "screens/scene-8.png", "learner": "You", "source": "meeting 14:03 to 14:31", "evidence": ["t1","t2","t3","t4","t5","t6","t7"], "targets": {} }
+}

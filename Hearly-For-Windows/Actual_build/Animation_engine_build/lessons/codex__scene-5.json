@@ -1,0 +1,80 @@
+{
+ "model": "gpt-6-sol (extended prompt)",
+ "case": "scene-5",
+ "turns": [
+  {
+   "question": "Did we agree to ship export on Friday too?",
+   "input": "Mode: quiet\nQuestion: Did we agree to ship export on Friday too?\nTyped mid-call; the team has already moved on.\nTranscript t1 (14:06, Leo): \"Let's ship invitations and export on Friday.\"\nTranscript t2 (14:08, Priya): \"Export still hasn't been through QA.\"\nTranscript t3 (14:09, Asha): \"Okay, invitations go Friday. Export waits until QA signs off.\"\nTranscript t4 (14:10, Leo): \"Fine by me.\"\nTranscript t5 (14:20, Asha): \"Next, bug triage. The login timeout.\"\nScreenshot and live targets: none. Notepad: empty.",
+   "ms": 6707,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "quiet",
+    "title": "Friday release",
+    "beats": [
+     {
+      "id": "b1",
+      "evidence": [
+       "t1",
+       "t2",
+       "t3",
+       "t4"
+      ],
+      "segments": [
+       {
+        "say": "No. The team agreed to ship invitations Friday; export waits for QA sign-off.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "release",
+          "kind": "row",
+          "content": [
+           "Invitations: Friday",
+           "Export: after QA sign-off"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"quiet\",\"title\":\"Friday release\",\"beats\":[{\"id\":\"b1\",\"evidence\":[\"t1\",\"t2\",\"t3\",\"t4\"],\"segments\":[{\"say\":\"No. The team agreed to ship invitations Friday; export waits for QA sign-off.\",\"actions\":[{\"op\":\"show\",\"id\":\"release\",\"kind\":\"row\",\"content\":[\"Invitations: Friday\",\"Export: after QA sign-off\"]}]}]}]}"
+  },
+  {
+   "question": "Wait, I thought Leo said both?",
+   "input": "Mode: quiet\nQuestion: Wait, I thought Leo said both?\nNo live targets.",
+   "ms": 6501,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "quiet",
+    "title": "Friday release",
+    "beats": [
+     {
+      "id": "b2",
+      "evidence": [
+       "t1",
+       "t2",
+       "t3",
+       "t4"
+      ],
+      "segments": [
+       {
+        "say": "Yes, Leo proposed shipping both Friday, but the team agreed that export would wait for QA sign-off.",
+        "actions": [
+         {
+          "op": "highlight",
+          "object": "release:1",
+          "role": "focus"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"quiet\",\"title\":\"Friday release\",\"beats\":[{\"id\":\"b2\",\"evidence\":[\"t1\",\"t2\",\"t3\",\"t4\"],\"segments\":[{\"say\":\"Yes, Leo proposed shipping both Friday, but the team agreed that export would wait for QA sign-off.\",\"actions\":[{\"op\":\"highlight\",\"object\":\"release:1\",\"role\":\"focus\"}]}]}]}"
+  }
+ ]
+}

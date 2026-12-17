@@ -1,0 +1,133 @@
+{
+ "model": "gpt-6-sol (extended prompt)",
+ "case": "scene-4",
+ "turns": [
+  {
+   "question": "Earlier, why did she put that check at the top, when she drew the stairs?",
+   "input": "Mode: voice\nQuestion: Earlier, why did she put that check at the top, when she drew the stairs?\nAsked twenty minutes later; the current slide is about binary search and has nothing about stairs.\nRetrieved evidence from earlier in the lecture:\nFrame f1 (historical, 18:42): a staircase drawing with steps labelled 3, 2, 1, 0, and code:\n  def countdown(n):\n      if n == 0:\n          return\n      print(n)\n      countdown(n - 1)\nTranscript t1 (18:40): \"Picture walking down stairs, one step per call.\"\nTranscript t2 (18:44): \"We need somewhere to stop, so the check goes at the top.\"\nTranscript t3 (18:47): \"Then every call returns back up the stairs.\"\nLive targets: none (f1 is historical). Notepad: empty.",
+   "ms": 8669,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "Stopping the Countdown",
+    "beats": [
+     {
+      "id": "b1",
+      "evidence": [
+       "f1",
+       "t2"
+      ],
+      "segments": [
+       {
+        "say": "She put the check first so countdown stops at zero before printing or making another call.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "stop_check",
+          "kind": "code",
+          "content": "if n == 0: return",
+          "role": "focus"
+         },
+         {
+          "op": "show",
+          "id": "next_call",
+          "kind": "code",
+          "content": "print(n); countdown(n - 1)",
+          "below": "stop_check"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "evidence": [
+       "f1",
+       "t1",
+       "t3"
+      ],
+      "segments": [
+       {
+        "say": "Each call goes down one stair, and once zero stops it, the calls return back up.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "stairs",
+          "kind": "row",
+          "content": [
+           "3",
+           "2",
+           "1",
+           "0"
+          ],
+          "below": "next_call"
+         },
+         {
+          "op": "highlight",
+          "object": "stairs:3",
+          "role": "focus"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"Stopping the Countdown\",\"beats\":[{\"id\":\"b1\",\"evidence\":[\"f1\",\"t2\"],\"segments\":[{\"say\":\"She put the check first so countdown stops at zero before printing or making another call.\",\"actions\":[{\"op\":\"show\",\"id\":\"stop_check\",\"kind\":\"code\",\"content\":\"if n == 0: return\",\"role\":\"focus\"},{\"op\":\"show\",\"id\":\"next_call\",\"kind\":\"code\",\"content\":\"print(n); countdown(n - 1)\",\"below\":\"stop_check\"}]}]},{\"id\":\"b2\",\"evidence\":[\"f1\",\"t1\",\"t3\"],\"segments\":[{\"say\":\"Each call goes down one stair, and once zero stops it, the calls return back up.\",\"actions\":[{\"op\":\"show\",\"id\":\"stairs\",\"kind\":\"row\",\"content\":[\"3\",\"2\",\"1\",\"0\"],\"below\":\"next_call\"},{\"op\":\"highlight\",\"object\":\"stairs:3\",\"role\":\"focus\"}]}]}]}"
+  },
+  {
+   "question": "But why at the top? Couldn't the check go after the call?",
+   "input": "Mode: voice\nQuestion: But why at the top? Couldn't the check go after the call?\nNo live targets.",
+   "ms": 8377,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "Check Before Calling",
+    "beats": [
+     {
+      "id": "b3",
+      "evidence": [
+       "f1",
+       "t2"
+      ],
+      "segments": [
+       {
+        "say": "If the check came after the call, each call would start another before it could stop at zero.",
+        "actions": [
+         {
+          "op": "highlight",
+          "object": "next_call",
+          "role": "wrong"
+         },
+         {
+          "op": "note",
+          "text": "At zero → calls minus one",
+          "object": "next_call"
+         }
+        ]
+       },
+       {
+        "say": "At the top, zero returns immediately, so no further call is made.",
+        "actions": [
+         {
+          "op": "highlight",
+          "object": "stop_check",
+          "role": "focus"
+         },
+         {
+          "op": "highlight",
+          "object": "stairs:3",
+          "role": "focus"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"Check Before Calling\",\"beats\":[{\"id\":\"b3\",\"evidence\":[\"f1\",\"t2\"],\"segments\":[{\"say\":\"If the check came after the call, each call would start another before it could stop at zero.\",\"actions\":[{\"op\":\"highlight\",\"object\":\"next_call\",\"role\":\"wrong\"},{\"op\":\"note\",\"text\":\"At zero → calls minus one\",\"object\":\"next_call\"}]},{\"say\":\"At the top, zero returns immediately, so no further call is made.\",\"actions\":[{\"op\":\"highlight\",\"object\":\"stop_check\",\"role\":\"focus\"},{\"op\":\"highlight\",\"object\":\"stairs:3\",\"role\":\"focus\"}]}]}]}"
+  }
+ ]
+}

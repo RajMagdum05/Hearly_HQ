@@ -1,0 +1,518 @@
+[
+ {
+  "file": "silence_digital.wav",
+  "category": "silence",
+  "language": "en",
+  "durationMs": 20000,
+  "speechLabelsMs": [],
+  "note": ""
+ },
+ {
+  "file": "silence_roomtone.wav",
+  "category": "silence",
+  "language": "en",
+  "durationMs": 20000,
+  "speechLabelsMs": [],
+  "note": ""
+ },
+ {
+  "file": "silence_noise_-40dB.wav",
+  "category": "silence",
+  "language": "en",
+  "durationMs": 20000,
+  "speechLabelsMs": [],
+  "note": "broadband noise at -40 dBFS rms"
+ },
+ {
+  "file": "music_instrumental_7.wav",
+  "category": "music",
+  "language": "en",
+  "durationMs": 30000,
+  "speechLabelsMs": [],
+  "note": "synthetic instrumental"
+ },
+ {
+  "file": "music_instrumental_11.wav",
+  "category": "music",
+  "language": "en",
+  "durationMs": 30000,
+  "speechLabelsMs": [],
+  "note": "synthetic instrumental"
+ },
+ {
+  "file": "speech_tts_en_0.wav",
+  "category": "speech",
+  "language": "en",
+  "durationMs": 7245,
+  "speechLabelsMs": [
+   [
+    1600,
+    4950
+   ]
+  ],
+  "note": "synthetic TTS (SAPI)"
+ },
+ {
+  "file": "speech_tts_en_1.wav",
+  "category": "speech",
+  "language": "en",
+  "durationMs": 6955,
+  "speechLabelsMs": [
+   [
+    1600,
+    4790
+   ]
+  ],
+  "note": "synthetic TTS (SAPI)"
+ },
+ {
+  "file": "speech_tts_en_4.wav",
+  "category": "speech",
+  "language": "en",
+  "durationMs": 7226,
+  "speechLabelsMs": [
+   [
+    1590,
+    5040
+   ]
+  ],
+  "note": "synthetic TTS (SAPI)"
+ },
+ {
+  "file": "speech_real_reference.wav",
+  "category": "speech",
+  "language": "unknown",
+  "durationMs": 23802,
+  "speechLabelsMs": [
+   [
+    3380,
+    4750
+   ],
+   [
+    5160,
+    7350
+   ],
+   [
+    7830,
+    10840
+   ],
+   [
+    11530,
+    15200
+   ],
+   [
+    16010,
+    18750
+   ],
+   [
+    19220,
+    20390
+   ],
+   [
+    20930,
+    22590
+   ]
+  ],
+  "note": "real recording; labels are energy proxies"
+ },
+ {
+  "file": "speech_real_target.wav",
+  "category": "speech",
+  "language": "unknown",
+  "durationMs": 24634,
+  "speechLabelsMs": [
+   [
+    2390,
+    4310
+   ],
+   [
+    4620,
+    7500
+   ],
+   [
+    7880,
+    9780
+   ],
+   [
+    10240,
+    12870
+   ],
+   [
+    13190,
+    14820
+   ],
+   [
+    15230,
+    17330
+   ],
+   [
+    17670,
+    19370
+   ],
+   [
+    19740,
+    23290
+   ]
+  ],
+  "note": "real recording; labels are energy proxies"
+ },
+ {
+  "file": "speech_real_interferer.wav",
+  "category": "speech",
+  "language": "unknown",
+  "durationMs": 26618,
+  "speechLabelsMs": [
+   [
+    1300,
+    5840
+   ],
+   [
+    6090,
+    9850
+   ],
+   [
+    10220,
+    12480
+   ],
+   [
+    13420,
+    17280
+   ],
+   [
+    18790,
+    21800
+   ],
+   [
+    23050,
+    23840
+   ],
+   [
+    25060,
+    25260
+   ]
+  ],
+  "note": "real recording; labels are energy proxies"
+ },
+ {
+  "file": "pauses_300ms.wav",
+  "category": "pauses",
+  "language": "en",
+  "durationMs": 20950,
+  "speechLabelsMs": [
+   [
+    1100,
+    4450
+   ],
+   [
+    5645,
+    8835
+   ],
+   [
+    9930,
+    13600
+   ],
+   [
+    14890,
+    19210
+   ]
+  ],
+  "note": "4 sentences"
+ },
+ {
+  "file": "pauses_600ms.wav",
+  "category": "pauses",
+  "language": "en",
+  "durationMs": 21850,
+  "speechLabelsMs": [
+   [
+    1100,
+    4450
+   ],
+   [
+    5945,
+    9135
+   ],
+   [
+    10530,
+    14200
+   ],
+   [
+    15790,
+    20110
+   ]
+  ],
+  "note": "4 sentences"
+ },
+ {
+  "file": "pauses_1500ms.wav",
+  "category": "pauses",
+  "language": "en",
+  "durationMs": 24550,
+  "speechLabelsMs": [
+   [
+    1100,
+    4450
+   ],
+   [
+    6845,
+    10035
+   ],
+   [
+    12330,
+    16000
+   ],
+   [
+    18490,
+    22810
+   ]
+  ],
+  "note": "4 sentences"
+ },
+ {
+  "file": "speech_long_continuous.wav",
+  "category": "long",
+  "language": "en",
+  "durationMs": 56050,
+  "speechLabelsMs": [
+   [
+    1100,
+    4490
+   ],
+   [
+    5340,
+    9080
+   ],
+   [
+    9920,
+    13300
+   ],
+   [
+    14170,
+    18490
+   ],
+   [
+    19330,
+    23240
+   ],
+   [
+    24090,
+    27280
+   ],
+   [
+    28130,
+    31510
+   ],
+   [
+    32370,
+    36110
+   ],
+   [
+    36940,
+    40330
+   ],
+   [
+    41200,
+    45510
+   ],
+   [
+    46350,
+    50270
+   ],
+   [
+    51120,
+    54310
+   ]
+  ],
+  "note": "synthetic TTS, one long passage"
+ },
+ {
+  "file": "speech_over_music_snr10dB.wav",
+  "category": "speech_over_music",
+  "language": "en",
+  "durationMs": 24450,
+  "speechLabelsMs": [
+   [
+    2100,
+    5450
+   ],
+   [
+    7145,
+    10335
+   ],
+   [
+    11930,
+    15600
+   ],
+   [
+    17390,
+    21710
+   ]
+  ],
+  "note": "TTS over synthetic instrumental; SNR vs speech rms"
+ },
+ {
+  "file": "speech_over_music_snr5dB.wav",
+  "category": "speech_over_music",
+  "language": "en",
+  "durationMs": 24450,
+  "speechLabelsMs": [
+   [
+    2100,
+    5450
+   ],
+   [
+    7145,
+    10335
+   ],
+   [
+    11930,
+    15600
+   ],
+   [
+    17390,
+    21710
+   ]
+  ],
+  "note": "TTS over synthetic instrumental; SNR vs speech rms"
+ },
+ {
+  "file": "speech_over_music_snr0dB.wav",
+  "category": "speech_over_music",
+  "language": "en",
+  "durationMs": 24450,
+  "speechLabelsMs": [
+   [
+    2100,
+    5450
+   ],
+   [
+    7145,
+    10335
+   ],
+   [
+    11930,
+    15600
+   ],
+   [
+    17390,
+    21710
+   ]
+  ],
+  "note": "TTS over synthetic instrumental; SNR vs speech rms"
+ },
+ {
+  "file": "speech_over_music_snr-5dB.wav",
+  "category": "speech_over_music",
+  "language": "en",
+  "durationMs": 24450,
+  "speechLabelsMs": [
+   [
+    2100,
+    5450
+   ],
+   [
+    7145,
+    10335
+   ],
+   [
+    11930,
+    15600
+   ],
+   [
+    17390,
+    21710
+   ]
+  ],
+  "note": "TTS over synthetic instrumental; SNR vs speech rms"
+ },
+ {
+  "file": "speech_extra_hi_1.wav",
+  "category": "speech",
+  "language": "hi",
+  "durationMs": 7258,
+  "speechLabelsMs": [
+   [
+    1230,
+    5350
+   ]
+  ],
+  "note": "extra clip; labels are energy proxies"
+ },
+ {
+  "file": "speech_extra_hi_2.wav",
+  "category": "speech",
+  "language": "hi",
+  "durationMs": 9490,
+  "speechLabelsMs": [
+   [
+    1190,
+    7500
+   ]
+  ],
+  "note": "extra clip; labels are energy proxies"
+ },
+ {
+  "file": "speech_extra_hinglish_1.wav",
+  "category": "speech",
+  "language": "hinglish",
+  "durationMs": 10618,
+  "speechLabelsMs": [
+   [
+    1230,
+    1780
+   ],
+   [
+    2150,
+    5680
+   ],
+   [
+    6020,
+    8700
+   ]
+  ],
+  "note": "extra clip; labels are energy proxies"
+ },
+ {
+  "file": "speech_extra_hinglish_2.wav",
+  "category": "speech",
+  "language": "hinglish",
+  "durationMs": 9634,
+  "speechLabelsMs": [
+   [
+    1180,
+    4010
+   ],
+   [
+    4310,
+    7660
+   ]
+  ],
+  "note": "extra clip; labels are energy proxies"
+ },
+ {
+  "file": "speech_extra_mr_1.wav",
+  "category": "speech",
+  "language": "mr",
+  "durationMs": 7810,
+  "speechLabelsMs": [
+   [
+    1160,
+    5960
+   ]
+  ],
+  "note": "extra clip; labels are energy proxies"
+ },
+ {
+  "file": "speech_extra_mr_2.wav",
+  "category": "speech",
+  "language": "mr",
+  "durationMs": 8218,
+  "speechLabelsMs": [
+   [
+    1170,
+    6310
+   ]
+  ],
+  "note": "extra clip; labels are energy proxies"
+ }
+]

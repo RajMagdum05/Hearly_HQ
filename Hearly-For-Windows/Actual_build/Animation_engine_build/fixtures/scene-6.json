@@ -1,0 +1,38 @@
+{ "case": "scene-6", "note": "Scene 6's own content and lines, written in the lesson format, to compare the engine with the reference drawing.",
+ "turns": [
+ { "question": "Explain recursion with something I can picture.", "source": "a fresh example · no screen used", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Open the box", "beats": [ { "id": "b1", "evidence": [], "segments": [
+   { "say": "Imagine opening a box. Inside is a smaller box.", "actions": [
+     { "op": "show", "id": "sub", "kind": "label", "content": "one box at a time", "role": "note" },
+     { "op": "show", "id": "box", "kind": "nest", "content": ["box 1", "box 2"] } ] },
+   { "say": "Inside that, a smaller one, until one box holds a key.", "actions": [
+     { "op": "show", "id": "box2", "kind": "nest", "row": "box", "content": ["box 3", "box 4", "key"] } ] },
+   { "say": "Finding the key is your stopping rule.", "actions": [
+     { "op": "circle", "object": "box:4", "role": "good" },
+     { "op": "show", "id": "rule", "kind": "label", "content": "finding the key = the stopping rule", "role": "good" },
+     { "op": "show", "id": "in", "kind": "label", "content": "in: open, open, open", "role": "focus" } ] } ] } ] } },
+ { "question": "But once I find the key, how does it get out?", "source": "a fresh example · no screen used", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Open the box", "beats": [ { "id": "b2", "evidence": [], "segments": [
+   { "say": "Each box hands the key to the box around it.", "actions": [
+     { "op": "connect", "from": "box:4", "to": "box", "label": "out!" } ] },
+   { "say": "That hand-back is the return. It leaves the way you came in.", "actions": [
+     { "op": "show", "id": "out", "kind": "label", "content": "out: return, return, return", "role": "in" } ] } ] } ] } },
+ { "question": "", "source": "story → code", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Story → code", "beats": [ { "id": "b3", "evidence": [], "segments": [
+   { "say": "In code, opening a smaller box is the next call.", "actions": [
+     { "op": "show", "id": "sc", "kind": "story", "content": "open a smaller box | open_box(box.inner) | next call | focus" } ] },
+   { "say": "Finding the key is the base case.", "actions": [
+     { "op": "show", "id": "sc2", "kind": "story", "row": "sc", "content": "find the key | if box.has_key: | base case | good" },
+     { "op": "box", "object": "sc:1", "role": "good" } ] },
+   { "say": "Handing it back is the return.", "actions": [
+     { "op": "show", "id": "sc3", "kind": "story", "row": "sc", "content": "hand it back | return box.key | the return | in" },
+     { "op": "show", "id": "tip", "kind": "label", "content": ["check for the key first,", "then open the smaller box"], "role": "note" } ] } ] } ] } },
+ { "question": "", "source": "what if…", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Every box holds a box?", "beats": [ { "id": "b4", "evidence": [], "segments": [
+   { "say": "One to think about: what if every box held another box?", "actions": [
+     { "op": "show", "id": "inf", "kind": "nest", "content": ["", "", "", "", "", "", ""], "role": "out" } ] } ] } ] } },
+ { "question": "It would never stop?", "source": "what if…", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Every box holds a box?", "beats": [ { "id": "b5", "evidence": [], "segments": [
+   { "say": "Right. No key means no stopping rule, so it keeps opening.", "actions": [
+     { "op": "note", "object": "inf", "text": "…", "role": "out" },
+     { "op": "show", "id": "nokey", "kind": "label", "content": "no key → no stopping rule", "role": "out" },
+     { "op": "show", "id": "forever", "kind": "label", "content": "it keeps opening, forever", "role": "out" } ] },
+   { "say": "In Python that ends in a RecursionError.", "actions": [
+     { "op": "show", "id": "err", "kind": "heading", "content": "RecursionError", "role": "out" },
+     { "op": "box", "object": "err", "role": "out" },
+     { "op": "show", "id": "py", "kind": "label", "content": "Python stops it", "right_of": "err", "role": "note" } ] } ] } ] } } ] }

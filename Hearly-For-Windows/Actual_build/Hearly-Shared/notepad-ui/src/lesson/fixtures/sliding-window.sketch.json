@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "simulated": true,
+  "mode": "sketch",
+  "title": "How the sliding window keeps a running sum",
+  "answer": "Each slide subtracts the number leaving on the left and adds the one entering on the right, so every step costs the same.",
+  "source": { "app": "VS Code", "detail": "sliding_window.py", "when": "just now" },
+  "sourceRefs": ["k_0031", "t_0412"],
+  "steps": [
+    {
+      "id": "s1",
+      "say": "We look at three numbers at a time. That group is the window, and its sum is eight.",
+      "durationMs": 3600,
+      "sourceRefs": ["k_0031"],
+      "actions": [
+        { "type": "write", "id": "title", "beat": 0, "seed": 11, "x": 34, "y": 62, "text": "Slide the window", "size": 34, "color": "ink", "weight": 700 },
+        { "type": "highlight", "id": "hl_title", "beat": 400, "seed": 12, "target": "title" },
+        { "type": "row", "id": "r1", "beat": 1000, "seed": 13, "x": 34, "y": 96, "values": [2, 1, 5, 1, 3, 2] },
+        { "type": "window", "id": "w1", "beat": 1700, "seed": 14, "target": "r1", "from": 0, "to": 2 },
+        { "type": "write", "id": "sum1", "beat": 2300, "seed": 15, "x": 330, "y": 124, "text": "sum = 8", "size": 24, "color": "ink" }
+      ]
+    },
+    {
+      "id": "s2",
+      "say": "To slide it, drop the number leaving on the left and add the one entering on the right.",
+      "durationMs": 4000,
+      "sourceRefs": ["t_0412"],
+      "actions": [
+        { "type": "row", "id": "r2", "beat": 0, "seed": 21, "x": 34, "y": 196, "values": [2, 1, 5, 1, 3, 2] },
+        { "type": "window", "id": "w2", "beat": 700, "seed": 22, "target": "r2", "from": 1, "to": 3 },
+        { "type": "arrow", "id": "out2", "beat": 1300, "seed": 23, "from": [54, 182], "to": [46, 152], "bend": -26, "color": "out" },
+        { "type": "write", "id": "minus2", "beat": 1450, "seed": 24, "x": 10, "y": 176, "text": "−2", "size": 20, "color": "out" },
+        { "type": "arrow", "id": "in2", "beat": 1800, "seed": 25, "from": [206, 150], "to": [196, 184], "bend": 34, "color": "in" },
+        { "type": "write", "id": "plus2", "beat": 1950, "seed": 26, "x": 216, "y": 168, "text": "+1", "size": 20, "color": "in" },
+        { "type": "write", "id": "sum2", "beat": 2400, "seed": 27, "x": 330, "y": 224, "text": "8 − 2 + 1 = 7", "size": 24, "color": "ink" }
+      ]
+    },
+    {
+      "id": "s3",
+      "say": "Keep sliding. Each step is just one subtraction and one addition. The best window sums to nine.",
+      "durationMs": 5000,
+      "sourceRefs": [],
+      "actions": [
+        { "type": "row", "id": "r3", "beat": 0, "seed": 31, "x": 34, "y": 296, "values": [2, 1, 5, 1, 3, 2] },
+        { "type": "window", "id": "w3", "beat": 450, "seed": 32, "target": "r3", "from": 2, "to": 4 },
+        { "type": "write", "id": "sum3", "beat": 900, "seed": 33, "x": 330, "y": 324, "text": "7 − 1 + 3 = 9", "size": 24, "color": "ink" },
+        { "type": "circle", "id": "best", "beat": 1800, "seed": 34, "cx": 470, "cy": 316, "rx": 22, "ry": 22, "label": "best" },
+        { "type": "row", "id": "r4", "beat": 2700, "seed": 35, "x": 34, "y": 386, "values": [2, 1, 5, 1, 3, 2] },
+        { "type": "window", "id": "w4", "beat": 3150, "seed": 36, "target": "r4", "from": 3, "to": 5 },
+        { "type": "write", "id": "sum4", "beat": 3600, "seed": 37, "x": 330, "y": 414, "text": "9 − 5 + 2 = 6", "size": 24, "color": "ink" }
+      ]
+    },
+    {
+      "id": "s4",
+      "say": "Every number enters once and leaves once, so the whole pass is O of n, no matter how big k is.",
+      "durationMs": 5200,
+      "sourceRefs": ["k_0031"],
+      "actions": [
+        { "type": "tape", "id": "tape", "beat": 0, "seed": 41, "sourceRef": "k_0031", "x": 34, "y": 470, "w": 300, "text": "window += nums[i] - nums[i - k]", "caption": "from VS Code · line 5 · 10:42" },
+        { "type": "write", "id": "once1", "beat": 1900, "seed": 42, "x": 372, "y": 498, "text": "enters once,", "size": 20, "color": "ink" },
+        { "type": "write", "id": "once2", "beat": 2400, "seed": 43, "x": 372, "y": 526, "text": "leaves once", "size": 20, "color": "ink" },
+        { "type": "arrow", "id": "toO", "beat": 3000, "seed": 44, "from": [426, 536], "to": [452, 566], "bend": 10, "color": "ink" },
+        { "type": "write", "id": "on", "beat": 3350, "seed": 45, "x": 468, "y": 578, "text": "O(n)", "size": 30, "color": "ink", "weight": 700 },
+        { "type": "circle", "id": "onc", "beat": 3900, "seed": 46, "cx": 500, "cy": 568, "rx": 44, "ry": 24 }
+      ]
+    }
+  ],
+  "unclear": [],
+  "exampleIsIllustrative": true
+}

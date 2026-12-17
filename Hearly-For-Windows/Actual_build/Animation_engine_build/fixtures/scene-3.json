@@ -1,0 +1,48 @@
+{ "case": "scene-3", "note": "Scene 3's own content and lines, written in the lesson format, to compare the engine with the reference drawing.",
+ "turns": [
+ { "question": "Why does this print four times? I expected three.", "source": "from count.js, line 2", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Why four prints?", "beats": [ { "id": "b1", "evidence": ["v1"], "segments": [
+   { "say": "Zero is your first turn through the loop.", "actions": [
+     { "op": "mark", "target": "start_zero", "kind": "ring", "label": "turn 1" },
+     { "op": "show", "id": "chk", "kind": "code", "label": "the check:", "content": "i <= 3" },
+     { "op": "show", "id": "nl", "kind": "numberline", "content": ["0","1","2","3","4"] },
+     { "op": "check", "object": "nl:0", "label": "turn 1", "on": "first" } ] },
+   { "say": "Then 1 and 2, the turns you expected.", "actions": [
+     { "op": "check", "object": "nl:1", "label": "turn 2", "on": "1" },
+     { "op": "check", "object": "nl:2", "label": "turn 3", "on": "2" } ] },
+   { "say": "But this condition also lets 3 in, because of the equals sign.", "actions": [
+     { "op": "mark", "target": "equals_sign", "kind": "ring", "label": "lets 3 in" },
+     { "op": "circle", "object": "chk:<=", "role": "out", "label": "“or equal”", "on": "condition" },
+     { "op": "check", "object": "nl:3", "role": "in", "label": "turn 4", "on": "3" } ] },
+   { "say": "At 4 the check fails, so that’s four prints.", "actions": [
+     { "op": "cross", "object": "nl:4", "label": "stop", "on": "fails" },
+     { "op": "mark", "target": "terminal_output", "kind": "box" },
+     { "op": "show", "id": "tl", "kind": "tally", "content": "prints | 4 | = 4 times", "role": "in" },
+     { "op": "show", "id": "z", "kind": "label", "content": "0 counts as a turn too", "role": "focus" } ] } ] } ] } },
+ { "question": "So should I start at 1 instead?", "source": "two ways to get three", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Two ways to get three", "beats": [ { "id": "b2", "evidence": [], "segments": [
+   { "say": "That also gives three turns, but it prints 1, 2, 3.", "actions": [
+     { "op": "show", "id": "ca", "kind": "card", "content": "start at 1, keep <= 3" },
+     { "op": "show", "id": "ca_code", "kind": "code", "in": "ca", "content": "i = 1;  i <= 3" },
+     { "op": "show", "id": "ca_row", "kind": "row", "in": "ca", "content": ["1","2","3"] },
+     { "op": "show", "id": "ca_n", "kind": "label", "right_of": "ca_row", "content": "3 prints", "role": "good" } ] },
+   { "say": "If you want 0, 1, 2, keep the 0 and drop the equals sign.", "actions": [
+     { "op": "show", "id": "cb", "kind": "card", "content": "keep 0, drop the =" },
+     { "op": "show", "id": "cb_code", "kind": "code", "in": "cb", "content": "i = 0;  i < 3" },
+     { "op": "show", "id": "cb_row", "kind": "row", "in": "cb", "content": ["0","1","2"] },
+     { "op": "show", "id": "cb_n", "kind": "label", "right_of": "cb_row", "content": "3 prints", "role": "good" } ] },
+   { "say": "Both work. Which output did you mean?", "actions": [] } ] } ] } },
+ { "question": "0, 1, 2. I’ll fix it myself.", "source": "two ways to get three", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Two ways to get three", "beats": [ { "id": "b3", "evidence": [], "segments": [
+   { "say": "Then delete the equals sign. Your edit, your call.", "actions": [
+     { "op": "box", "object": "cb", "role": "focus" },
+     { "op": "show", "id": "yp", "kind": "heading", "content": "your pick, your edit", "role": "focus" },
+     { "op": "show", "id": "yt", "kind": "label", "content": "I only suggest. You type it.", "role": "note" } ] },
+   { "say": "Three prints now. That matches what you meant.", "actions": [
+     { "op": "mark", "target": "terminal_output", "kind": "box", "label": "three prints" } ] } ] } ] } },
+ { "question": "Quick one: when do I use < and when <= ?", "source": "< or <=", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "< or <= ?", "beats": [ { "id": "b4", "evidence": [], "segments": [
+   { "say": "<= includes the end number. < stops just before it.", "actions": [
+     { "op": "show", "id": "le", "kind": "numberline", "label": "i <= 3", "content": ["0","1","2","3","4"], "range": [0,3], "end": "closed", "role": "in" },
+     { "op": "show", "id": "le_n", "kind": "label", "content": "closed dot: 3 is included", "role": "in" },
+     { "op": "show", "id": "lt", "kind": "numberline", "label": "i < 3", "content": ["0","1","2","3","4"], "range": [0,3], "end": "open", "role": "focus" },
+     { "op": "show", "id": "lt_n", "kind": "label", "content": "open dot: stops before 3", "role": "focus" } ] },
+   { "say": "So with < 3 starting at 0, you get exactly 3 turns.", "actions": [
+     { "op": "show", "id": "ct", "kind": "heading", "content": "count the turns: end − start" },
+     { "op": "show", "id": "ct2", "kind": "label", "content": "with <, that’s 3 − 0 = 3", "role": "good" } ] } ] } ] } } ] }

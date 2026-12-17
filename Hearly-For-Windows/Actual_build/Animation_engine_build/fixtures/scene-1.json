@@ -1,0 +1,45 @@
+{ "case": "scene-1", "note": "Scene 1's own content and lines, written in the lesson format, to compare the engine with the reference drawing.",
+ "turns": [
+ { "question": "Why did that number leave?", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Why did that number leave?", "beats": [ { "id": "b1", "evidence": ["v1","t2"], "segments": [
+   { "say": "Right now the window holds 1, 3 and −1.", "actions": [
+     { "op": "show", "id": "nums", "kind": "row", "content": ["1","3","-1","-3","5","3","6","7"] },
+     { "op": "frame", "id": "window", "row": "nums", "range": [0,2] },
+     { "op": "mark", "target": "nums_row", "kind": "ring", "label": "these three" } ] },
+   { "say": "We moved one place right.", "actions": [ { "op": "move", "id": "window", "range": [1,3], "on": "moved" } ] },
+   { "say": "So 1 left, −3 came in, and 3 and −1 stayed.", "actions": [
+     { "op": "highlight", "object": "nums:0", "role": "out", "on": "left" },
+     { "op": "note", "text": "left the window", "role": "out" },
+     { "op": "highlight", "object": "nums:3", "role": "in", "on": "came" },
+     { "op": "brace", "object": "nums", "range": [1,2], "label": "these two stay", "on": "stayed" } ] },
+   { "say": "Same size window. One out, one in.", "actions": [
+     { "op": "show", "id": "io", "kind": "list", "content": ["out:  1", "in:  -3", "size:  still 3"] } ] } ] } ] } },
+ { "question": "Wait, why can’t −3 just join? Why does 1 have to go?", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Why can’t −3 just join?", "beats": [ { "id": "b2", "evidence": ["t1"], "segments": [
+   { "say": "Because the window size is fixed. k is 3.", "actions": [
+     { "op": "show", "id": "rule", "kind": "label", "content": "window size  k = 3, always", "role": "focus" },
+     { "op": "mark", "target": "k_label", "kind": "box", "label": "window size" } ] },
+   { "say": "If −3 joins and nobody leaves, the window holds four numbers.", "actions": [
+     { "op": "show", "id": "if1", "kind": "label", "content": "if −3 joins and nobody leaves…", "role": "note" },
+     { "op": "show", "id": "four", "kind": "row", "content": ["1","3","-1","-3"] },
+     { "op": "frame", "id": "wide", "row": "four", "range": [0,3] },
+     { "op": "cross", "object": "wide" },
+     { "op": "note", "object": "four", "text": "4 numbers, too wide", "role": "wrong" } ] },
+   { "say": "To stay at three, the oldest one, 1, has to step out.", "actions": [
+     { "op": "show", "id": "why3", "kind": "label", "content": "to stay at 3, the oldest steps out", "role": "note" },
+     { "op": "show", "id": "ok", "kind": "row", "content": ["1","3","-1","-3"] },
+     { "op": "frame", "id": "w3", "row": "ok", "range": [1,3] },
+     { "op": "highlight", "object": "ok:0", "role": "out" },
+     { "op": "note", "object": "ok:0", "text": "1 steps out", "role": "out" },
+     { "op": "check", "object": "w3", "label": "3 numbers" } ] },
+   { "say": "That’s this line on the slide.", "actions": [
+     { "op": "show", "id": "same", "kind": "label", "content": "the slide does the same thing:", "role": "note" },
+     { "op": "show", "id": "drop", "kind": "code", "content": "drop the front once it’s outside" },
+     { "op": "mark", "target": "add_line", "kind": "underline", "label": "this line" } ] } ] } ] } },
+ { "question": "Oh, so every step is one in and one out?", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "One in, one out, every step", "beats": [ { "id": "b3", "evidence": ["t1"], "segments": [
+   { "say": "Exactly. Watch it run to the end.", "actions": [
+     { "op": "show", "id": "walk", "kind": "walk", "row": "nums", "content": ["max 3","max 3","max 5","max 5","max 6","max 7"] } ] },
+   { "say": "Each step, one number leaves on the left and one comes in on the right.", "actions": [] },
+   { "say": "The maxes, 3, 3, 5, 5, 6, 7, are your answer.", "actions": [
+     { "op": "show", "id": "ans", "kind": "row", "label": "answer", "role": "focus", "content": ["3","3","5","5","6","7"] },
+     { "op": "mark", "target": "add_line", "kind": "underline", "label": "ans" },
+     { "op": "check", "object": "ans" },
+     { "op": "show", "id": "same2", "kind": "label", "content": "same as the lecture’s ans list", "role": "note" } ] } ] } ] } } ] }

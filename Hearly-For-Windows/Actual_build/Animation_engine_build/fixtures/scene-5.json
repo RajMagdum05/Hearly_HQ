@@ -1,0 +1,28 @@
+{ "case": "scene-5", "note": "Scene 5's own content and lines, written in the lesson format, to compare the engine with the reference drawing.",
+ "turns": [
+ { "question": "Did we agree to ship export on Friday too?", "source": "from this call · 14:03 to 14:16", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Friday release", "beats": [ { "id": "b1", "evidence": ["14:09"], "segments": [
+   { "say": "Friday was agreed for invitations. Export is waiting on QA.", "actions": [
+     { "op": "show", "id": "d", "kind": "pairs", "content": ["Invitations | → Friday", "Export | → waiting | on QA sign-off"] },
+     { "op": "check", "object": "d:0", "on": "agreed" },
+     { "op": "show", "id": "who", "kind": "label", "content": "agreed 14:09 · Asha", "role": "note" } ] },
+   { "say": "No need to interrupt.", "actions": [
+     { "op": "show", "id": "calm", "kind": "label", "content": "no need to interrupt", "role": "focus" } ] } ] } ] } },
+ { "question": "Wait, I thought Leo said both?", "source": "the two moments", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Two moments", "beats": [ { "id": "b2", "evidence": ["14:06", "14:09"], "segments": [
+   { "say": "He did propose both, at 14:06.", "actions": [
+     { "op": "show", "id": "m", "kind": "moment", "content": "14:06 | Leo | proposed | invitations + / export together", "role": "note" } ] },
+   { "say": "At 14:09 Asha settled it: invitations Friday, export after QA signs off.", "actions": [
+     { "op": "show", "id": "m2", "kind": "moment", "row": "m", "content": "14:09 | Asha | agreed | invitations Friday / export after QA", "role": "good" },
+     { "op": "show", "id": "wait", "kind": "link", "content": "Export | QA sign-off", "role": "in", "on": "export" },
+     { "op": "show", "id": "wins", "kind": "heading", "content": "the later moment wins", "role": "focus" } ] } ] } ] } },
+ { "question": "Who’s doing the QA sign-off, and by when?", "source": "what’s still open", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "QA sign-off", "beats": [ { "id": "b3", "evidence": [], "segments": [
+   { "say": "Nobody took it on, and no date was said.", "actions": [
+     { "op": "show", "id": "open", "kind": "pairs", "content": ["owner | not said", "date | not said"], "role": "out" } ] },
+   { "say": "Here’s a one-line question for the chat, so you don’t interrupt.", "actions": [
+     { "op": "show", "id": "ask", "kind": "label", "content": "don’t guess. ask in one line:", "role": "focus" },
+     { "op": "show", "id": "msg", "kind": "speech", "content": "Quick check: who’s taking QA sign-off for export, and is there a date?" } ] } ] } ] } },
+ { "question": "Copy it.", "source": "what’s still open", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "QA sign-off", "beats": [ { "id": "b4", "evidence": [], "segments": [
+   { "say": "Copied. Paste it in the call chat when you’re ready.", "actions": [
+     { "op": "check", "object": "msg", "label": "copied, ready to paste" } ] },
+   { "say": "Right now they’re on bug triage: the login timeout.", "actions": [
+     { "op": "show", "id": "now", "kind": "label", "content": "now: bug triage,", "role": "focus" },
+     { "op": "show", "id": "now2", "kind": "label", "content": "login timeout, P1", "role": "focus" } ] } ] } ] } } ] }

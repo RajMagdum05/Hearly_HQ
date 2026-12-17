@@ -1,0 +1,133 @@
+{
+ "model": "gpt-6-sol (extended prompt)",
+ "case": "r-sql-join",
+ "turns": [
+  {
+   "question": "Why do two rows have NULL names?",
+   "input": "Mode: voice\nQuestion: Why do two rows have NULL names?\nVision observation v1 (window \"query.sql · shop-db\", legible):\n  SELECT o.id, c.name\n  FROM orders o\n  LEFT JOIN customers c ON o.cust_id = c.id;\n  -- result: 5 rows, 2 with name = NULL\nLive targets (verified): left_join = \"LEFT JOIN\"; null_rows = \"name = NULL\".\nNotepad: empty.",
+   "ms": 9251,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "Why NULL names",
+    "beats": [
+     {
+      "id": "b1",
+      "evidence": [
+       "v1"
+      ],
+      "segments": [
+       {
+        "say": "Those two orders have no matching customer row, so their names are NULL.",
+        "actions": [
+         {
+          "op": "mark",
+          "target": "null_rows",
+          "kind": "underline"
+         }
+        ],
+        "if_target_missing": {
+         "target": "null_rows",
+         "say": "The two NULL names mean those orders have no matching customer row.",
+         "actions": [
+          {
+           "op": "show",
+           "id": "unmatched",
+           "kind": "label",
+           "content": "Order → no matching customer → NULL name"
+          }
+         ]
+        }
+       },
+       {
+        "say": "LEFT JOIN keeps every order even when its customer ID finds no match.",
+        "actions": [
+         {
+          "op": "mark",
+          "target": "left_join",
+          "kind": "ring"
+         }
+        ],
+        "if_target_missing": {
+         "target": "left_join",
+         "say": "LEFT JOIN keeps every order even when its customer ID finds no match.",
+         "actions": [
+          {
+           "op": "show",
+           "id": "join_rule",
+           "kind": "rule",
+           "content": "Keep every order; fill unmatched customer fields with NULL"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"Why NULL names\",\"beats\":[{\"id\":\"b1\",\"evidence\":[\"v1\"],\"segments\":[{\"say\":\"Those two orders have no matching customer row, so their names are NULL.\",\"actions\":[{\"op\":\"mark\",\"target\":\"null_rows\",\"kind\":\"underline\"}],\"if_target_missing\":{\"target\":\"null_rows\",\"say\":\"The two NULL names mean those orders have no matching customer row.\",\"actions\":[{\"op\":\"show\",\"id\":\"unmatched\",\"kind\":\"label\",\"content\":\"Order → no matching customer → NULL name\"}]}},{\"say\":\"LEFT JOIN keeps every order even when its customer ID finds no match.\",\"actions\":[{\"op\":\"mark\",\"target\":\"left_join\",\"kind\":\"ring\"}],\"if_target_missing\":{\"target\":\"left_join\",\"say\":\"LEFT JOIN keeps every order even when its customer ID finds no match.\",\"actions\":[{\"op\":\"show\",\"id\":\"join_rule\",\"kind\":\"rule\",\"content\":\"Keep every order; fill unmatched customer fields with NULL\"}]}}]}]}"
+  },
+  {
+   "question": "What if I use INNER JOIN instead?",
+   "input": "Mode: voice\nQuestion: What if I use INNER JOIN instead?\nThe screen is unchanged and the same live targets are verified.",
+   "ms": 8674,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "INNER JOIN result",
+    "beats": [
+     {
+      "id": "b2",
+      "evidence": [
+       "v1"
+      ],
+      "segments": [
+       {
+        "say": "INNER JOIN would leave out the two orders with NULL names, so this result would have three rows.",
+        "actions": [
+         {
+          "op": "mark",
+          "target": "null_rows",
+          "kind": "underline"
+         },
+         {
+          "op": "show",
+          "id": "inner_result",
+          "kind": "equation",
+          "content": "5 orders − 2 unmatched = 3 rows"
+         }
+        ],
+        "if_target_missing": {
+         "target": "null_rows",
+         "say": "INNER JOIN would leave out the two unmatched orders, leaving three rows.",
+         "actions": [
+          {
+           "op": "show",
+           "id": "inner_result",
+           "kind": "equation",
+           "content": "5 orders − 2 unmatched = 3 rows"
+          }
+         ]
+        }
+       },
+       {
+        "say": "It returns only orders whose customer ID matches a customer row.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "inner_rule",
+          "kind": "rule",
+          "content": "INNER JOIN: matching orders only"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"INNER JOIN result\",\"beats\":[{\"id\":\"b2\",\"evidence\":[\"v1\"],\"segments\":[{\"say\":\"INNER JOIN would leave out the two orders with NULL names, so this result would have three rows.\",\"actions\":[{\"op\":\"mark\",\"target\":\"null_rows\",\"kind\":\"underline\"},{\"op\":\"show\",\"id\":\"inner_result\",\"kind\":\"equation\",\"content\":\"5 orders − 2 unmatched = 3 rows\"}],\"if_target_missing\":{\"target\":\"null_rows\",\"say\":\"INNER JOIN would leave out the two unmatched orders, leaving three rows.\",\"actions\":[{\"op\":\"show\",\"id\":\"inner_result\",\"kind\":\"equation\",\"content\":\"5 orders − 2 unmatched = 3 rows\"}]}},{\"say\":\"It returns only orders whose customer ID matches a customer row.\",\"actions\":[{\"op\":\"show\",\"id\":\"inner_rule\",\"kind\":\"rule\",\"content\":\"INNER JOIN: matching orders only\"}]}]}]}"
+  }
+ ]
+}

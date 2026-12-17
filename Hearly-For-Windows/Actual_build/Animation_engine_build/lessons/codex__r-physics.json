@@ -1,0 +1,78 @@
+{
+ "model": "gpt-6-sol (extended prompt)",
+ "case": "r-physics",
+ "turns": [
+  {
+   "question": "How do I get a from this?",
+   "input": "Mode: voice\nQuestion: How do I get a from this?\nVision observation v1 (window \"Physics · Newton's second law\", legible):\n  F = m · a\n  m = 2 kg,  F = 10 N\n  a = ?\nLive targets (verified): formula = \"F = m · a\".\nNotepad: empty.",
+   "ms": 8545,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "Find a",
+    "beats": [
+     {
+      "id": "b1",
+      "evidence": [
+       "v1"
+      ],
+      "segments": [
+       {
+        "say": "Divide force by mass to get a: ten divided by two is five metres per second squared.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "solve_a",
+          "kind": "equation",
+          "content": "a = F ÷ m = 10 ÷ 2 = 5 m/s²"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"Find a\",\"beats\":[{\"id\":\"b1\",\"evidence\":[\"v1\"],\"segments\":[{\"say\":\"Divide force by mass to get a: ten divided by two is five metres per second squared.\",\"actions\":[{\"op\":\"show\",\"id\":\"solve_a\",\"kind\":\"equation\",\"content\":\"a = F ÷ m = 10 ÷ 2 = 5 m/s²\"}]}]}]}"
+  },
+  {
+   "question": "What if the mass doubles?",
+   "input": "Mode: voice\nQuestion: What if the mass doubles?\nThe screen is unchanged and the same live targets are verified.",
+   "ms": 6901,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "Double the mass",
+    "beats": [
+     {
+      "id": "b2",
+      "evidence": [
+       "v1"
+      ],
+      "segments": [
+       {
+        "say": "If the force stays at ten newtons, doubling the mass halves the acceleration to two point five metres per second squared.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "double_mass",
+          "kind": "equation",
+          "content": "a = 10 ÷ 4 = 2.5 m/s²",
+          "below": "solve_a"
+         },
+         {
+          "op": "highlight",
+          "object": "double_mass",
+          "role": "focus"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"Double the mass\",\"beats\":[{\"id\":\"b2\",\"evidence\":[\"v1\"],\"segments\":[{\"say\":\"If the force stays at ten newtons, doubling the mass halves the acceleration to two point five metres per second squared.\",\"actions\":[{\"op\":\"show\",\"id\":\"double_mass\",\"kind\":\"equation\",\"content\":\"a = 10 ÷ 4 = 2.5 m/s²\",\"below\":\"solve_a\"},{\"op\":\"highlight\",\"object\":\"double_mass\",\"role\":\"focus\"}]}]}]}"
+  }
+ ]
+}

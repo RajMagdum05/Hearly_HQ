@@ -1,0 +1,46 @@
+{ "case": "scene-2", "note": "Scene 2's own content and lines, written in the lesson format, to compare the engine with the reference drawing.",
+ "turns": [
+ { "question": "Samajh nahi aaya. Why are we subtracting only the first number?", "source": "from lecture 09:12 · paused", "missing": [], "lesson": { "status": "answer", "mode": "voice", "title": "Why only the first number?", "beats": [ { "id": "b1", "evidence": ["v1"], "segments": [
+   { "say": "Look at 4 and 3. They’re inside both boxes.", "actions": [
+     { "op": "show", "id": "nums", "kind": "row", "content": ["2","4","3","5"] },
+     { "op": "highlight", "object": "nums", "range": [1,2], "role": "good" },
+     { "op": "mark", "target": "shared_values", "kind": "box", "label": "in both boxes" } ] },
+   { "say": "So the old total of 9 already counts them.", "actions": [
+     { "op": "frame", "id": "oldbox", "row": "nums", "range": [0,2], "label": "old box" },
+     { "op": "show", "id": "old", "kind": "sum", "content": "old = 2 + 4 + 3 = 9" } ] },
+   { "say": "This 2 is the only value we owe back.", "actions": [
+     { "op": "circle", "object": "old:0", "role": "out", "label": "owe back" },
+     { "op": "mark", "target": "outgoing_2", "kind": "ring", "label": "owe this back" } ] },
+   { "say": "For the new total, take the 2 away and add the 5 that came in.", "actions": [
+     { "op": "show", "id": "new", "kind": "sum", "content": "new = 4 + 3 + 5 = 12" },
+     { "op": "frame", "id": "newbox", "row": "nums", "range": [1,3], "role": "in", "label": "new box" },
+     { "op": "box", "object": "old", "range": [1,2], "role": "good", "label": "in both boxes, kept" } ] },
+   { "say": "9 minus 2 plus 5 is 12.", "actions": [
+     { "op": "show", "id": "res", "kind": "equation", "content": "9 − 2 + 5 = 12", "role": "focus" },
+     { "op": "box", "object": "res", "role": "focus" },
+     { "op": "check", "object": "res" } ] } ] } ] } },
+ { "question": "Then why not just add all three again? Simpler na?", "source": "your follow-up", "missing": ["shared_values", "outgoing_2", "incoming_5"], "lesson": { "status": "answer", "mode": "voice", "title": "Why not add them all again?", "beats": [ { "id": "b2", "evidence": [], "segments": [
+   { "say": "You can. But each step re-adds numbers you already have.", "actions": [
+     { "op": "show", "id": "h3", "kind": "heading", "content": "window of 3" },
+     { "op": "show", "id": "b3", "kind": "bars", "content": ["add all again | 3 | 3 adds", "slide it | 2 | 1 out + 1 in"] } ] },
+   { "say": "With a window of 1000, that’s 1000 adds every step, versus just 2.", "actions": [
+     { "op": "show", "id": "h1000", "kind": "heading", "content": "window of 1000" },
+     { "op": "show", "id": "b1000", "kind": "bars", "content": ["add all again | 1000 | 1000 adds each step", "slide it | 2 | still 2"] } ] },
+   { "say": "The slide trick stays at two, whatever the size.", "actions": [
+     { "op": "show", "id": "trick", "kind": "heading", "content": "the slide trick never grows", "role": "focus" },
+     { "op": "underline", "object": "trick", "role": "focus" } ] } ] } ] } },
+ { "question": "", "source": "your turn", "missing": ["shared_values", "outgoing_2", "incoming_5"], "lesson": { "status": "answer", "mode": "voice", "title": "Your turn", "beats": [ { "id": "b3", "evidence": [], "segments": [
+   { "say": "Agar next value 6 hai, which value leaves this time?", "actions": [
+     { "op": "show", "id": "q", "kind": "label", "content": "agar next value 6 hai…", "role": "focus" },
+     { "op": "show", "id": "n5", "kind": "row", "content": ["2","4","3","5","6"], "next": 4 },
+     { "op": "frame", "id": "win", "row": "n5", "range": [1,3] },
+     { "op": "ask", "object": "n5:1" } ] } ] } ] } },
+ { "question": "4 leaves?", "source": "your turn", "missing": ["shared_values", "outgoing_2", "incoming_5"], "lesson": { "status": "answer", "mode": "voice", "title": "Your turn", "beats": [ { "id": "b4", "evidence": [], "segments": [
+   { "say": "Haan, exactly. 4 leaves and 6 comes in.", "actions": [
+     { "op": "move", "id": "win", "range": [2,4], "on": "leaves" },
+     { "op": "highlight", "object": "n5:1", "role": "out" },
+     { "op": "underline", "object": "n5:4", "role": "in", "on": "comes" } ] },
+   { "say": "12 minus 4 plus 6 is 14. You can predict the next one now.", "actions": [
+     { "op": "show", "id": "res2", "kind": "equation", "content": "12 − 4 + 6 = 14", "role": "focus" },
+     { "op": "check", "object": "res2" },
+     { "op": "show", "id": "you", "kind": "label", "content": "you predicted it, not memorised it", "role": "good" } ] } ] } ] } } ] }

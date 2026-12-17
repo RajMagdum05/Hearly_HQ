@@ -1,0 +1,144 @@
+{
+ "model": "gpt-6-sol (extended prompt)",
+ "case": "scene-1",
+ "turns": [
+  {
+   "question": "Why did that number leave?",
+   "input": "Mode: voice\nQuestion: Why did that number leave?\nAsked while the lecture keeps playing (DSA Lecture 16, Sliding Window Maximum, 0:20).\nVision observation v1 (current slide, legible): nums = [1, 3, -1, -3, 5, 3, 6, 7], k = 3. Code on the slide: \"for (i = 0; i <= n - k; i++)\" and \"ans.add( max(nums[i ... i+k-1]) )\". The instructor's blue box has just moved from 1, 3, -1 to 3, -1, -3.\nTranscript t1 (00:17): \"Our window holds three numbers at a time.\"\nTranscript t2 (00:20): \"Now we moved one place right.\"\nLive targets (verified now; the lecturer may change slide mid-sentence): nums_row = the nums array on the slide; k_label = the text k = 3; add_line = the ans.add line of code.\nNotepad: empty.",
+   "ms": 7878,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "Sliding Window",
+    "beats": [
+     {
+      "id": "b1",
+      "evidence": [
+       "v1",
+       "t1",
+       "t2"
+      ],
+      "segments": [
+       {
+        "say": "One leaves because the three-number window moved one place right.",
+        "actions": [
+         {
+          "op": "show",
+          "id": "numbers",
+          "kind": "row",
+          "content": [
+           "1",
+           "3",
+           "-1",
+           "-3"
+          ]
+         },
+         {
+          "op": "frame",
+          "id": "window",
+          "row": "numbers",
+          "range": [
+           0,
+           2
+          ]
+         },
+         {
+          "op": "move",
+          "id": "window",
+          "range": [
+           1,
+           3
+          ]
+         },
+         {
+          "op": "highlight",
+          "object": "numbers:0",
+          "role": "out"
+         }
+        ]
+       },
+       {
+        "say": "Minus three enters, so the window still holds three numbers.",
+        "actions": [
+         {
+          "op": "highlight",
+          "object": "numbers:3",
+          "role": "in"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"Sliding Window\",\"beats\":[{\"id\":\"b1\",\"evidence\":[\"v1\",\"t1\",\"t2\"],\"segments\":[{\"say\":\"One leaves because the three-number window moved one place right.\",\"actions\":[{\"op\":\"show\",\"id\":\"numbers\",\"kind\":\"row\",\"content\":[\"1\",\"3\",\"-1\",\"-3\"]},{\"op\":\"frame\",\"id\":\"window\",\"row\":\"numbers\",\"range\":[0,2]},{\"op\":\"move\",\"id\":\"window\",\"range\":[1,3]},{\"op\":\"highlight\",\"object\":\"numbers:0\",\"role\":\"out\"}]},{\"say\":\"Minus three enters, so the window still holds three numbers.\",\"actions\":[{\"op\":\"highlight\",\"object\":\"numbers:3\",\"role\":\"in\"}]}]}]}"
+  },
+  {
+   "question": "Wait, why can't -3 just join? Why does 1 have to go?",
+   "input": "Mode: voice\nQuestion: Wait, why can't -3 just join? Why does 1 have to go?\nThe slide is still the same and the same live targets are still verified.",
+   "ms": 7959,
+   "error": null,
+   "lesson": {
+    "status": "answer",
+    "mode": "voice",
+    "title": "Sliding Window",
+    "beats": [
+     {
+      "id": "b2",
+      "evidence": [
+       "t1",
+       "v1"
+      ],
+      "segments": [
+       {
+        "say": "If minus three joins while one stays, the window would hold four numbers.",
+        "actions": [
+         {
+          "op": "frame",
+          "id": "four_numbers",
+          "row": "numbers",
+          "range": [
+           0,
+           3
+          ]
+         },
+         {
+          "op": "highlight",
+          "object": "four_numbers",
+          "role": "wrong"
+         }
+        ]
+       },
+       {
+        "say": "The window must hold three, so one leaves as minus three enters.",
+        "actions": [
+         {
+          "op": "remove",
+          "object": "four_numbers"
+         },
+         {
+          "op": "highlight",
+          "object": "window",
+          "role": "focus"
+         },
+         {
+          "op": "highlight",
+          "object": "numbers:0",
+          "role": "out"
+         },
+         {
+          "op": "highlight",
+          "object": "numbers:3",
+          "role": "in"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "raw": "{\"status\":\"answer\",\"mode\":\"voice\",\"title\":\"Sliding Window\",\"beats\":[{\"id\":\"b2\",\"evidence\":[\"t1\",\"v1\"],\"segments\":[{\"say\":\"If minus three joins while one stays, the window would hold four numbers.\",\"actions\":[{\"op\":\"frame\",\"id\":\"four_numbers\",\"row\":\"numbers\",\"range\":[0,3]},{\"op\":\"highlight\",\"object\":\"four_numbers\",\"role\":\"wrong\"}]},{\"say\":\"The window must hold three, so one leaves as minus three enters.\",\"actions\":[{\"op\":\"remove\",\"object\":\"four_numbers\"},{\"op\":\"highlight\",\"object\":\"window\",\"role\":\"focus\"},{\"op\":\"highlight\",\"object\":\"numbers:0\",\"role\":\"out\"},{\"op\":\"highlight\",\"object\":\"numbers:3\",\"role\":\"in\"}]}]}]}"
+  }
+ ]
+}
