@@ -13,11 +13,13 @@ internal static partial class ScreenQuestion
     [GeneratedRegex(@"^\s*(?:(?:hey\s+)?hearly[,\s]+)?(?:(?:please|can you|could you|would you)\s+){0,2}(?:explain|describe|read|summari[sz]e|(?:tell me )?what(?:'s| is) on|what do you see on|help me understand)\s+(?:what(?:'s| is)\s+on\s+)?(?:this|my|the current)\s+(?:screen|window|app)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex ScreenIntent();
 
-    [GeneratedRegex(@"\b(?:ago|earlier|previously|yesterday|last night)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"\b(?:ago|earlier|previously|previous (?:slide|screen|example)|yesterday|last (?:night|lecture|meeting|class|call))\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex HistoricalReference();
 
     internal static bool NeedsCurrentScreen(string question) =>
-        ScreenIntent().IsMatch(question) && !HistoricalReference().IsMatch(question);
+        ScreenIntent().IsMatch(question) && !RefersToHistory(question);
+
+    internal static bool RefersToHistory(string question) => HistoricalReference().IsMatch(question);
 
     internal static async Task<string?> AnswerAsync(string question, bool uploadsEnabled,
         Func<CancellationToken, Task<WindowFrame?>> capture,

@@ -1,0 +1,11 @@
+He is teaching that `return 0` ends the `main` function, so any printing after it will never happen.
+
+In the paused code, the print line comes first, so it would print Hello World before the function finishes, if the code compiles and runs.
+
+For comparison, imagine moving `return 0` above the print line: the function would finish immediately, and you would see no Hello World output.
+
+Putting `return 0` at the end lets the earlier statements run, but it does not prove that every statement succeeded.
+
+At the pause, he has changed the header to `<cmath>`, which supplies math functions; the screen still shows the same printing code, and the output pane says there is no output.
+
+There is a missing piece: `cout` needs `<iostream>`, so this displayed version needs that header added before it can compile as written.

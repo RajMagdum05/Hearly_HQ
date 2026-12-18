@@ -1,0 +1,34 @@
+{
+  "input": {
+    "question": "Why did two leave?",
+    "t1": "The three-slot window has 2, 4, 3. Move it right to 4, 3, 5."
+  },
+  "lesson": {
+    "status": "answer",
+    "mode": "quiet",
+    "beats": [
+      {
+        "id": "example",
+        "evidence": [
+          "t1"
+        ],
+        "segments": [
+          {
+            "say": "Two leaves because the window moves one position right.",
+            "actions": [
+              {
+                "op": "show",
+                "kind": "steps",
+                "id": "shift",
+                "content": [
+                  "Before: 2, 4, 3",
+                  "After: 4, 3, 5"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

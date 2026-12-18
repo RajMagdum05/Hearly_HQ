@@ -9,8 +9,9 @@ internal static class BrowserScreenTabs
     private const string AudioPlaying = " - Audio playing";
     private const string MemoryUsage = " - Memory usage - ";
 
-    internal static ScreenWindowTarget? FindPlayingWindow(IReadOnlyList<ScreenWindowTarget> windows)
+    internal static ScreenWindowTarget? FindPlayingWindow(IReadOnlyList<ScreenWindowTarget> windows, out bool sawPlayback)
     {
+        sawPlayback = false;
         ScreenWindowTarget? selected = null;
         foreach (var window in windows)
         {
@@ -26,6 +27,7 @@ internal static class BrowserScreenTabs
                     int memory = label.LastIndexOf(MemoryUsage, StringComparison.Ordinal);
                     if (memory >= 0) label = label[..memory];
                     if (!label.EndsWith(AudioPlaying, StringComparison.Ordinal)) continue;
+                    sawPlayback = true;
                     if (selected is not null ||
                         !tab.TryGetCurrentPattern(SelectionItemPattern.Pattern, out var selection) ||
                         !((SelectionItemPattern)selection).Current.IsSelected ||

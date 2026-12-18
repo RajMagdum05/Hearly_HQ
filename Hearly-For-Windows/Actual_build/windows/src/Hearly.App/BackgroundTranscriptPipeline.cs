@@ -33,6 +33,10 @@ internal sealed class BackgroundTranscriptPipeline : IAsyncDisposable
         return intervals;
     }
     internal SavedPlaybackTranscript? LatestSaved => Volatile.Read(ref _latestSaved);
+    internal PlaybackChunkProgress? LatestQueued => Volatile.Read(ref _latestQueued);
+    internal PlaybackChunkProgress? LatestProcessed => Volatile.Read(ref _latestProcessed);
+    internal PlaybackChunkProgress? LatestFinished => Volatile.Read(ref _latestFinished);
+    private PlaybackChunkProgress? _latestQueued, _latestProcessed, _latestFinished;
     internal int Dropped => Volatile.Read(ref _dropped);
     private string? _lastFailure;
     internal string? LastFailure => Volatile.Read(ref _lastFailure);
@@ -118,6 +122,7 @@ internal sealed class BackgroundTranscriptPipeline : IAsyncDisposable
                             while (_screenIntervals.Count > 32) _screenIntervals.TryDequeue(out _);
                         }
                         missingAudio = gap || result.Segments.Length == 0;
+                        Volatile.Write(ref _latestProcessed, new(chunk.CaptureSessionId, chunk.EndUtc));
                     }
                     catch (OperationCanceledException) when (_stop.IsCancellationRequested) { break; }
                     catch (Exception ex)
@@ -130,6 +135,7 @@ internal sealed class BackgroundTranscriptPipeline : IAsyncDisposable
                     }
                     finally
                     {
+                        Volatile.Write(ref _latestFinished, new(chunk.CaptureSessionId, chunk.EndUtc));
                         chunk.Dispose();
                         Interlocked.Increment(ref _processed);
                     }
@@ -164,6 +170,7 @@ internal sealed class BackgroundTranscriptPipeline : IAsyncDisposable
             if (_gapOnEnqueue) chunk = chunk with { GapBefore = true };
             if (_queue.Writer.TryWrite(chunk))
             {
+                Volatile.Write(ref _latestQueued, new(chunk.CaptureSessionId, chunk.EndUtc));
                 _gapOnEnqueue = false;
                 return;
             }
@@ -189,6 +196,8 @@ internal sealed class BackgroundTranscriptPipeline : IAsyncDisposable
         _stop.Dispose();
     }
 }
+
+internal sealed record PlaybackChunkProgress(Guid Session, DateTimeOffset EndUtc);
 
 internal sealed record SavedPlaybackTranscript(TranscriptChunk Row, long SavedAtTick)
 {

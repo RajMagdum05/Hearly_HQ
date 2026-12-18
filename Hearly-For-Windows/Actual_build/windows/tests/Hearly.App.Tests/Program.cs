@@ -9,6 +9,11 @@ internal static class Program
     [STAThread]
     private static void Main(string[] args)
     {
+        if (args is ["--current-question-checks", var lectureFixture])
+        {
+            CurrentQuestionChecks.RunAsync(lectureFixture).GetAwaiter().GetResult();
+            return;
+        }
         if (args is ["--retrieval-handoff"])
         {
             RetrievalWindowChecks.Run();

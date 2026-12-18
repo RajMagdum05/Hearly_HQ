@@ -1,0 +1,85 @@
+{
+  "window": [
+    61,
+    121
+  ],
+  "method": "local Hearly faster-whisper-base, CPU INT8",
+  "segments": [
+    {
+      "start": 61.0,
+      "end": 66.0,
+      "text": "and also implies successful return in modern C++."
+    },
+    {
+      "start": 66.0,
+      "end": 67.8,
+      "text": "But go back to the compiler,"
+    },
+    {
+      "start": 67.8,
+      "end": 70.96,
+      "text": "and I write this return zero before hello world."
+    },
+    {
+      "start": 70.96,
+      "end": 71.96,
+      "text": "You know what will happen?"
+    },
+    {
+      "start": 73.08,
+      "end": 76.44,
+      "text": "Hello world will not be printed on the screen."
+    },
+    {
+      "start": 76.44,
+      "end": 79.0,
+      "text": "The program starts, the program typically runs"
+    },
+    {
+      "start": 79.0,
+      "end": 80.28,
+      "text": "from top to bottom."
+    },
+    {
+      "start": 80.28,
+      "end": 82.56,
+      "text": "First line of execution will be return zero."
+    },
+    {
+      "start": 83.52,
+      "end": 86.08,
+      "text": "That stops and stops."
+    },
+    {
+      "start": 86.08,
+      "end": 88.88,
+      "text": "It has returned to the system saying,"
+    },
+    {
+      "start": 88.88,
+      "end": 96.56,
+      "text": "done successfully executed there's no output. So please make sure return 0 is the last line of"
+    },
+    {
+      "start": 96.56,
+      "end": 104.96,
+      "text": "program because that kind of guarantees that all the lines above it have successfully executed"
+    },
+    {
+      "start": 104.96,
+      "end": 113.12,
+      "text": "profit. We have read the first program and we understand a lot of things. If I go back to the"
+    },
+    {
+      "start": 113.12,
+      "end": 119.0,
+      "text": "the compiler again. This is I of stream because we wanted input and output facilities. In case"
+    },
+    {
+      "start": 119.0,
+      "end": 121.0,
+      "text": "you want match facilities, you can write cmap."
+    }
+  ],
+  "processing_seconds": 5.88
+}

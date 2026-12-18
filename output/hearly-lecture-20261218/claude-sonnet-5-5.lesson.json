@@ -1,0 +1,178 @@
+{
+  "status": "answer",
+  "mode": "voice",
+  "title": "Return 0 goes last",
+  "beats": [
+    {
+      "id": "b1",
+      "evidence": [
+        "t1"
+      ],
+      "segments": [
+        {
+          "say": "He is teaching that a program runs from top to bottom.",
+          "actions": [
+            {
+              "op": "show",
+              "id": "ex",
+              "kind": "label",
+              "content": "Teaching example, not on screen"
+            }
+          ]
+        },
+        {
+          "say": "In his example, return zero comes first, so main stops right there.",
+          "actions": [
+            {
+              "op": "show",
+              "id": "bad",
+              "kind": "code",
+              "content": [
+                "int main() {",
+                "  return 0;",
+                "  cout << \"Hello World!\";",
+                "}"
+              ],
+              "below": "ex",
+              "role": "wrong"
+            }
+          ],
+          "on": "first"
+        },
+        {
+          "say": "Return zero tells the system the program finished successfully.",
+          "actions": [
+            {
+              "op": "highlight",
+              "object": "bad",
+              "role": "focus"
+            }
+          ]
+        },
+        {
+          "say": "Hello World never prints.",
+          "actions": [
+            {
+              "op": "cross",
+              "object": "bad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "evidence": [
+        "t1"
+      ],
+      "segments": [
+        {
+          "say": "So put return zero last.",
+          "actions": [
+            {
+              "op": "show",
+              "id": "good",
+              "kind": "code",
+              "content": [
+                "int main() {",
+                "  cout << \"Hello World!\";",
+                "  return 0;",
+                "}"
+              ],
+              "right_of": "bad",
+              "role": "good"
+            }
+          ]
+        },
+        {
+          "say": "Then every line above it has already run, which is why it is a good habit.",
+          "actions": [
+            {
+              "op": "check",
+              "object": "good"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "evidence": [
+        "s1",
+        "t1"
+      ],
+      "segments": [
+        {
+          "say": "Your screen already does this, with return zero as the last line.",
+          "actions": [
+            {
+              "op": "page",
+              "title": "Header change"
+            }
+          ]
+        },
+        {
+          "say": "He said iostream gives input and output.",
+          "actions": [
+            {
+              "op": "show",
+              "id": "io",
+              "kind": "label",
+              "content": "iostream: input and output"
+            }
+          ]
+        },
+        {
+          "say": "The screen now shows cmath, which is for math tools.",
+          "actions": [
+            {
+              "op": "show",
+              "id": "math",
+              "kind": "label",
+              "content": "cmath: math tools",
+              "below": "io",
+              "role": "focus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "evidence": [
+        "s1"
+      ],
+      "segments": [
+        {
+          "say": "One thing looks missing: this code uses cout, which needs iostream.",
+          "actions": [
+            {
+              "op": "show",
+              "id": "miss",
+              "kind": "label",
+              "content": "cout needs iostream",
+              "below": "math",
+              "role": "wrong"
+            }
+          ]
+        },
+        {
+          "say": "With only cmath, it may not compile, so add iostream back.",
+          "actions": [
+            {
+              "op": "show",
+              "id": "fix",
+              "kind": "code",
+              "content": [
+                "#include <iostream>",
+                "#include <cmath>"
+              ],
+              "below": "miss",
+              "role": "good"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

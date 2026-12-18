@@ -1,0 +1,21 @@
+He is teaching that a program runs from top to bottom.
+
+In his example, return zero comes first, so main stops right there.
+
+Return zero tells the system the program finished successfully.
+
+Hello World never prints.
+
+So put return zero last.
+
+Then every line above it has already run, which is why it is a good habit.
+
+Your screen already does this, with return zero as the last line.
+
+He said iostream gives input and output.
+
+The screen now shows cmath, which is for math tools.
+
+One thing looks missing: this code uses cout, which needs iostream.
+
+With only cmath, it may not compile, so add iostream back.
