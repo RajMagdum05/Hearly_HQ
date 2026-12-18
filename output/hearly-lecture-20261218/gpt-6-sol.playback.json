@@ -1,0 +1,105 @@
+{
+  "validation": {
+    "valid": true,
+    "playable": true,
+    "errors": [],
+    "warnings": [],
+    "segments": 6,
+    "actions": 6,
+    "ops": {
+      "show": 3,
+      "highlight": 2,
+      "note": 1
+    }
+  },
+  "info": {
+    "T": 55.901999999999994,
+    "pages": 1,
+    "actions": 6,
+    "skipped": [],
+    "branches": [],
+    "overflowPages": 0,
+    "timeline": [
+      {
+        "t": 3.1999999999999997,
+        "what": "turn 1"
+      },
+      {
+        "t": 3.1999999999999997,
+        "what": "page 1: Return and Headers"
+      },
+      {
+        "t": 4.6,
+        "what": "say: He is teaching that `return 0` ends the `main` function, so any printing after it will never happen."
+      },
+      {
+        "t": 10.706999999999999,
+        "what": "say: In the paused code, the print line comes first, so it would print Hello World before the function finishes, if the code compiles and runs."
+      },
+      {
+        "t": 19.159,
+        "what": "say: For comparison, imagine moving `return 0` above the print line: the function would finish immediately, and you would see no Hello World output."
+      },
+      {
+        "t": 28.465999999999998,
+        "what": "say: Putting `return 0` at the end lets the earlier statements run, but it does not prove that every statement succeeded."
+      },
+      {
+        "t": 36.065999999999995,
+        "what": "say: At the pause, he has changed the header to `<cmath>`, which supplies math functions; the screen still shows the same printing code, and the output pane says there is no output."
+      },
+      {
+        "t": 46.696999999999996,
+        "what": "say: There is a missing piece: `cout` needs `<iostream>`, so this displayed version needs that header added before it can compile as written."
+      }
+    ],
+    "lines": [
+      {
+        "start": 4.6,
+        "end": 10.306999999999999,
+        "say": "He is teaching that `return 0` ends the `main` function, so any printing after it will never happen.",
+        "src": "gpt-6-sol/00.wav"
+      },
+      {
+        "start": 10.706999999999999,
+        "end": 18.759,
+        "say": "In the paused code, the print line comes first, so it would print Hello World before the function finishes, if the code compiles and runs.",
+        "src": "gpt-6-sol/01.wav"
+      },
+      {
+        "start": 19.159,
+        "end": 28.066,
+        "say": "For comparison, imagine moving `return 0` above the print line: the function would finish immediately, and you would see no Hello World output.",
+        "src": "gpt-6-sol/02.wav"
+      },
+      {
+        "start": 28.465999999999998,
+        "end": 35.666,
+        "say": "Putting `return 0` at the end lets the earlier statements run, but it does not prove that every statement succeeded.",
+        "src": "gpt-6-sol/03.wav"
+      },
+      {
+        "start": 36.065999999999995,
+        "end": 46.297,
+        "say": "At the pause, he has changed the header to `<cmath>`, which supplies math functions; the screen still shows the same printing code, and the output pane says there is no output.",
+        "src": "gpt-6-sol/04.wav"
+      },
+      {
+        "start": 46.696999999999996,
+        "end": 54.30199999999999,
+        "say": "There is a missing piece: `cout` needs `<iostream>`, so this displayed version needs that header added before it can compile as written.",
+        "src": "gpt-6-sol/05.wav"
+      }
+    ],
+    "pageStarts": [
+      3.1999999999999997
+    ],
+    "onHits": []
+  },
+  "snapshots": [
+    16.770599999999998,
+    30.7461,
+    55.852
+  ],
+  "errors": []
+}

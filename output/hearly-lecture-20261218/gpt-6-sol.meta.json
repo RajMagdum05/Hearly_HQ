@@ -1,0 +1,14 @@
+{
+  "model": "gpt-6-sol",
+  "exit_code": 0,
+  "wall_ms": 14907,
+  "usage": {
+    "input_tokens": 17431,
+    "cached_input_tokens": 5376,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 432,
+    "reasoning_output_tokens": 0
+  },
+  "errors": [],
+  "parsed": true
+}

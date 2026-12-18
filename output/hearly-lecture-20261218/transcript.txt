@@ -1,0 +1,15 @@
+[61.00-66.00] and also implies successful return in modern C++.
+[66.00-67.80] But go back to the compiler,
+[67.80-70.96] and I write this return zero before hello world.
+[70.96-71.96] You know what will happen?
+[73.08-76.44] Hello world will not be printed on the screen.
+[76.44-79.00] The program starts, the program typically runs
+[79.00-80.28] from top to bottom.
+[80.28-82.56] First line of execution will be return zero.
+[83.52-86.08] That stops and stops.
+[86.08-88.88] It has returned to the system saying,
+[88.88-96.56] done successfully executed there's no output. So please make sure return 0 is the last line of
+[96.56-104.96] program because that kind of guarantees that all the lines above it have successfully executed
+[104.96-113.12] profit. We have read the first program and we understand a lot of things. If I go back to the
+[113.12-119.00] the compiler again. This is I of stream because we wanted input and output facilities. In case
+[119.00-121.00] you want match facilities, you can write cmap.

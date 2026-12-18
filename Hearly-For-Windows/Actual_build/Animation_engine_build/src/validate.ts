@@ -39,7 +39,9 @@ export interface Report {
 }
 
 /** known: object ids already on the notepad from earlier turns, with row lengths (or -1). */
-export function validateLesson(lesson: Lesson, opts: { known?: Map<string, number>; targets?: string[]; evidence?: string[] } = {}): Report {
+export function validateLesson(lesson: Lesson, opts: {
+  known?: Map<string, number>; targets?: string[]; evidence?: string[]; strictFallbacks?: boolean;
+} = {}): Report {
   const errors: string[] = [], warnings: string[] = [];
   const ops: Record<string, number> = {};
   const objs = new Map<string, number>(opts.known ?? []);
@@ -126,16 +128,29 @@ export function validateLesson(lesson: Lesson, opts: { known?: Map<string, numbe
       // the missing-target branch is checked against the same starting state
       const before = new Map(objs);
       const objectsBefore = new Map(objects);
+      const framesBefore = opts.strictFallbacks ? new Map(frames) : undefined;
       s.actions.forEach((a, ai) => check(a, `${where}.a${ai}`));
       if (s.if_target_missing) {
         const after = new Map(objs);
         const objectsAfter = new Map(objects);
+        const framesAfter = framesBefore ? new Map(frames) : undefined;
         objs.clear(); before.forEach((v, k) => objs.set(k, v));
         objects.clear(); objectsBefore.forEach((v, k) => objects.set(k, v));
+        if (framesBefore) { frames.clear(); framesBefore.forEach((v, k) => frames.set(k, v)); }
         (s.if_target_missing.actions ?? []).forEach((a, ai) => check(a, `${where}.alt${ai}`));
-        objs.clear();
-        after.forEach((v, k) => objs.set(k, v));
-        objects.clear(); objectsAfter.forEach((v, k) => objects.set(k, v));
+        if (opts.strictFallbacks) {
+          for (const [id, length] of objs) {
+            const primary = objectsAfter.get(id);
+            const fallback = objects.get(id);
+            if (after.get(id) !== length || primary?.kind !== fallback?.kind || primary?.maxLevel !== fallback?.maxLevel ||
+                framesAfter?.get(id) !== frames.get(id)) {
+              objs.delete(id); objects.delete(id); frames.delete(id);
+            }
+          }
+        } else {
+          objs.clear(); after.forEach((v, k) => objs.set(k, v));
+          objects.clear(); objectsAfter.forEach((v, k) => objects.set(k, v));
+        }
       }
       if (s.say && s.say.split(/(?<=[.!?])\s+/).length > 2) warnings.push(`${where}: more than two sentences`);
     });

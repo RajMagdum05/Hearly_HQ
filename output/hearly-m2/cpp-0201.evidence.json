@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "requestId": "cpp-0201",
+  "outputFormat": "lesson-stream-v1",
+  "mode": "voice",
+  "question": "I am not understanding what he is teaching. Explain it to me simply.",
+  "scope": "current",
+  "clock": "media",
+  "cutoffMs": 121000,
+  "source": {
+    "appId": "fixture-cpp-player",
+    "sessionId": "fixture-cpp-0201"
+  },
+  "outcome": "ready",
+  "transcript": {
+    "state": "available",
+    "windowStartMs": 61000,
+    "latestTranscribedMs": 121000,
+    "processedThroughMs": 121000,
+    "spans": [
+      {
+        "id": "t_cpp01",
+        "startMs": 61000,
+        "endMs": 66000,
+        "text": "and also implies successful return in modern C++."
+      },
+      {
+        "id": "t_cpp02",
+        "startMs": 66000,
+        "endMs": 67800,
+        "text": "But go back to the compiler,"
+      },
+      {
+        "id": "t_cpp03",
+        "startMs": 67800,
+        "endMs": 70960,
+        "text": "and I write this return zero before hello world."
+      },
+      {
+        "id": "t_cpp04",
+        "startMs": 70960,
+        "endMs": 71960,
+        "text": "You know what will happen?"
+      },
+      {
+        "id": "t_cpp05",
+        "startMs": 73080,
+        "endMs": 76440,
+        "text": "Hello world will not be printed on the screen."
+      },
+      {
+        "id": "t_cpp06",
+        "startMs": 76440,
+        "endMs": 79000,
+        "text": "The program starts, the program typically runs"
+      },
+      {
+        "id": "t_cpp07",
+        "startMs": 79000,
+        "endMs": 80280,
+        "text": "from top to bottom."
+      },
+      {
+        "id": "t_cpp08",
+        "startMs": 80280,
+        "endMs": 82560,
+        "text": "First line of execution will be return zero."
+      },
+      {
+        "id": "t_cpp09",
+        "startMs": 83520,
+        "endMs": 86080,
+        "text": "That stops and stops."
+      },
+      {
+        "id": "t_cpp10",
+        "startMs": 86080,
+        "endMs": 88880,
+        "text": "It has returned to the system saying,"
+      },
+      {
+        "id": "t_cpp11",
+        "startMs": 88880,
+        "endMs": 96560,
+        "text": "done successfully executed there's no output. So please make sure return 0 is the last line of"
+      },
+      {
+        "id": "t_cpp12",
+        "startMs": 96560,
+        "endMs": 104960,
+        "text": "program because that kind of guarantees that all the lines above it have successfully executed"
+      },
+      {
+        "id": "t_cpp13",
+        "startMs": 104960,
+        "endMs": 113120,
+        "text": "profit. We have read the first program and we understand a lot of things. If I go back to the"
+      },
+      {
+        "id": "t_cpp14",
+        "startMs": 113120,
+        "endMs": 119000,
+        "text": "the compiler again. This is I of stream because we wanted input and output facilities. In case"
+      },
+      {
+        "id": "t_cpp15",
+        "startMs": 119000,
+        "endMs": 121000,
+        "text": "you want match facilities, you can write cmap."
+      }
+    ]
+  },
+  "screenshot": {
+    "state": "available",
+    "frame": {
+      "id": "r_cpp0201",
+      "kind": "current",
+      "capturedMs": 121000,
+      "width": 1920,
+      "height": 1080,
+      "contentType": "image/png"
+    }
+  },
+  "targets": []
+}

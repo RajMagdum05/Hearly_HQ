@@ -1,0 +1,24 @@
+{
+  "input": {
+    "question": "Who owns sign-off?",
+    "t1": "We need sign-off before release."
+  },
+  "lesson": {
+    "status": "insufficient",
+    "mode": "quiet",
+    "beats": [
+      {
+        "id": "example",
+        "evidence": [
+          "t1"
+        ],
+        "segments": [
+          {
+            "say": "The recording says sign-off is required, but it doesn't name an owner.",
+            "actions": []
+          }
+        ]
+      }
+    ]
+  }
+}

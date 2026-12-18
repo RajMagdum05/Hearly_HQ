@@ -1,0 +1,108 @@
+{
+  "status": "answer",
+  "mode": "voice",
+  "title": "Return and Headers",
+  "beats": [
+    {
+      "id": "b1",
+      "evidence": [
+        "t1",
+        "s1"
+      ],
+      "segments": [
+        {
+          "say": "He is teaching that `return 0` ends the `main` function, so any printing after it will never happen.",
+          "actions": [
+            {
+              "op": "show",
+              "id": "order",
+              "kind": "code",
+              "content": [
+                "cout << \"Hello World!\";",
+                "return 0;"
+              ]
+            }
+          ]
+        },
+        {
+          "say": "In the paused code, the print line comes first, so it would print Hello World before the function finishes, if the code compiles and runs.",
+          "actions": [
+            {
+              "op": "highlight",
+              "object": "order",
+              "role": "focus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "evidence": [
+        "t1"
+      ],
+      "segments": [
+        {
+          "say": "For comparison, imagine moving `return 0` above the print line: the function would finish immediately, and you would see no Hello World output.",
+          "actions": [
+            {
+              "op": "show",
+              "id": "early",
+              "kind": "code",
+              "content": [
+                "return 0;",
+                "cout << \"Hello World!\";"
+              ],
+              "below": "order",
+              "role": "wrong"
+            }
+          ]
+        },
+        {
+          "say": "Putting `return 0` at the end lets the earlier statements run, but it does not prove that every statement succeeded.",
+          "actions": [
+            {
+              "op": "note",
+              "text": "Return 0 = normal exit",
+              "object": "order"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "evidence": [
+        "s1",
+        "t1"
+      ],
+      "segments": [
+        {
+          "say": "At the pause, he has changed the header to `<cmath>`, which supplies math functions; the screen still shows the same printing code, and the output pane says there is no output.",
+          "actions": [
+            {
+              "op": "show",
+              "id": "headers",
+              "kind": "row",
+              "content": [
+                "<cmath>: math",
+                "<iostream>: cout"
+              ],
+              "below": "early"
+            }
+          ]
+        },
+        {
+          "say": "There is a missing piece: `cout` needs `<iostream>`, so this displayed version needs that header added before it can compile as written.",
+          "actions": [
+            {
+              "op": "highlight",
+              "object": "headers:1",
+              "role": "focus"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

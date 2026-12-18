@@ -1,0 +1,94 @@
+{
+  "status": "answer",
+  "mode": "voice",
+  "title": "Why the order matters",
+  "beats": [
+    {
+      "id": "execution-order",
+      "evidence": [
+        "t_cpp03",
+        "t_cpp05",
+        "t_cpp08"
+      ],
+      "segments": [
+        {
+          "say": "When return zero runs, main ends, so any print statement below it is skipped.",
+          "actions": [
+            {
+              "op": "show",
+              "id": "order",
+              "kind": "steps",
+              "content": [
+                "return 0 first → exit → print skipped",
+                "Print first → Hello World → exit"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paused-code",
+      "evidence": [
+        "r_cpp0201"
+      ],
+      "segments": [
+        {
+          "say": "The paused code puts the print line first, so it would print Hello World before exiting if the program compiles and runs.",
+          "actions": [
+            {
+              "op": "highlight",
+              "object": "order:1",
+              "role": "focus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exit-status",
+      "evidence": [
+        "t_cpp10",
+        "t_cpp11",
+        "t_cpp12"
+      ],
+      "segments": [
+        {
+          "say": "Zero reports a successful exit to the system; it does not check whether everything before it worked.",
+          "actions": [
+            {
+              "op": "note",
+              "object": "order",
+              "text": "Exit status is a report, not a check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "headers",
+      "evidence": [
+        "r_cpp0201",
+        "t_cpp14",
+        "t_cpp15"
+      ],
+      "segments": [
+        {
+          "say": "Next he switches to the math header, but the code still uses C out, which is declared by I O stream.",
+          "actions": [
+            {
+              "op": "show",
+              "id": "header-roles",
+              "kind": "list",
+              "below": "order",
+              "content": [
+                "<cmath> → math functions",
+                "<iostream> → std::cout"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

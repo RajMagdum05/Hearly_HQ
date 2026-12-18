@@ -1,0 +1,37 @@
+{
+  "source": "In-process Responses SSE test double. The remaining records were withheld until first segment acceptance.",
+  "samples": 1,
+  "evidence": {
+    "transcriptSpans": 15,
+    "imageBytes": 341429,
+    "imageSha256": "18b95025f8876d42149386f570f351ca1751e2cb4983db6fa33da084dc611bed"
+  },
+  "requestBytes": 467541,
+  "events": [
+    {
+      "requestId": "cpp-0201",
+      "event": "first_token",
+      "elapsedMs": 2.3138999999999896
+    },
+    {
+      "requestId": "cpp-0201",
+      "event": "first_playable_segment",
+      "elapsedMs": 5.7514999999999645,
+      "seq": 0,
+      "actions": 1,
+      "receivedTextBytes": 484
+    },
+    {
+      "requestId": "cpp-0201",
+      "event": "remaining_records_released",
+      "elapsedMs": 6.08910000000003
+    },
+    {
+      "requestId": "cpp-0201",
+      "event": "lesson_complete",
+      "elapsedMs": 9.14790000000005
+    }
+  ],
+  "completedSegments": 4,
+  "failureCasesChecked": 14
+}

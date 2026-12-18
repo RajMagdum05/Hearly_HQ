@@ -315,7 +315,7 @@ public partial class App : System.Windows.Application
         StopVoiceCapture();
         CancelTranscription();
         _visibility?.Wake();
-        BeginScreenQuestion("Explain this screen", true, context);
+        BeginScreenQuestion("Explain this screen", true, SnapshotQuestion(context));
     }
 
     private void OnQuickTap()
@@ -359,14 +359,15 @@ public partial class App : System.Windows.Application
     internal void SubmitTypedQuestion(string text)
     {
         if (string.IsNullOrWhiteSpace(text)) return;
+        var input = SnapshotQuestion(_questionContext);
         StopVoiceCapture();
         _gesture.Reset();
-        RouteQuestion(text);
+        RouteQuestion(text, input);
     }
 
-    private void RouteQuestion(string question)
+    private void RouteQuestion(string question, QuestionInput input)
     {
-        BeginScreenQuestion(question, IsExplicitScreenQuestion(question), _questionContext);
+        BeginScreenQuestion(question, IsExplicitScreenQuestion(question), input);
     }
 
     private void StartQuestion()
@@ -435,6 +436,7 @@ public partial class App : System.Windows.Application
         _capture = null;
         _panel?.SetVoiceCaptureActive(false);
         if (capture is null) return;
+        var input = SnapshotQuestion(_questionContext);
 
         byte[]? pcm = null;
         try
@@ -457,7 +459,7 @@ public partial class App : System.Windows.Application
         }
 
         // The asynchronous submission owns this PCM array and clears it in every exit path.
-        _ = TranscribeQuestionAsync(pcm, reachedLimit);
+        _ = TranscribeQuestionAsync(pcm, reachedLimit, input);
     }
 
     private void CancelTranscription()
@@ -476,7 +478,7 @@ public partial class App : System.Windows.Application
         RefreshTrayAppearance();
     }
 
-    private async Task TranscribeQuestionAsync(byte[] pcm, bool reachedLimit)
+    private async Task TranscribeQuestionAsync(byte[] pcm, bool reachedLimit, QuestionInput input)
     {
         CancelTranscription();
         using var request = new System.Threading.CancellationTokenSource();
@@ -502,7 +504,7 @@ public partial class App : System.Windows.Application
             if (!IsCurrent()) return;
             if (string.IsNullOrWhiteSpace(transcript))
                 throw new TranscriptionException("Only the wake phrase was heard. Ask your question after \"Hey Hearly, listen\".");
-            RouteQuestion(transcript);
+            RouteQuestion(transcript, input);
         }
         catch (OperationCanceledException) when (request.IsCancellationRequested) { }
         catch (TranscriptionException ex)

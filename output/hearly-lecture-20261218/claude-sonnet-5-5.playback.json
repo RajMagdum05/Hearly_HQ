@@ -1,0 +1,162 @@
+{
+  "validation": {
+    "valid": true,
+    "playable": true,
+    "errors": [],
+    "warnings": [],
+    "segments": 11,
+    "actions": 11,
+    "ops": {
+      "show": 7,
+      "highlight": 1,
+      "cross": 1,
+      "check": 1,
+      "page": 1
+    }
+  },
+  "info": {
+    "T": 47.560999999999986,
+    "pages": 2,
+    "actions": 11,
+    "skipped": [],
+    "branches": [],
+    "overflowPages": 0,
+    "timeline": [
+      {
+        "t": 3.1999999999999997,
+        "what": "turn 1"
+      },
+      {
+        "t": 3.1999999999999997,
+        "what": "page 1: Return 0 goes last"
+      },
+      {
+        "t": 4.6,
+        "what": "say: He is teaching that a program runs from top to bottom."
+      },
+      {
+        "t": 8.361,
+        "what": "say: In his example, return zero comes first, so main stops right there."
+      },
+      {
+        "t": 13.146,
+        "what": "say: Return zero tells the system the program finished successfully."
+      },
+      {
+        "t": 17.482,
+        "what": "say: Hello World never prints."
+      },
+      {
+        "t": 19.578999999999997,
+        "what": "say: So put return zero last."
+      },
+      {
+        "t": 21.847999999999995,
+        "what": "say: Then every line above it has already run, which is why it is a good habit."
+      },
+      {
+        "t": 26.460999999999995,
+        "what": "say: Your screen already does this, with return zero as the last line."
+      },
+      {
+        "t": 26.610999999999994,
+        "what": "page 2: Header change"
+      },
+      {
+        "t": 30.829999999999995,
+        "what": "say: He said iostream gives input and output."
+      },
+      {
+        "t": 33.80299999999999,
+        "what": "say: The screen now shows cmath, which is for math tools."
+      },
+      {
+        "t": 37.41399999999999,
+        "what": "say: One thing looks missing: this code uses cout, which needs iostream."
+      },
+      {
+        "t": 42.197999999999986,
+        "what": "say: With only cmath, it may not compile, so add iostream back."
+      }
+    ],
+    "lines": [
+      {
+        "start": 4.6,
+        "end": 7.961,
+        "say": "He is teaching that a program runs from top to bottom.",
+        "src": "claude-sonnet-5-5/00.wav"
+      },
+      {
+        "start": 8.361,
+        "end": 12.746,
+        "say": "In his example, return zero comes first, so main stops right there.",
+        "src": "claude-sonnet-5-5/01.wav"
+      },
+      {
+        "start": 13.146,
+        "end": 17.082,
+        "say": "Return zero tells the system the program finished successfully.",
+        "src": "claude-sonnet-5-5/02.wav"
+      },
+      {
+        "start": 17.482,
+        "end": 19.179,
+        "say": "Hello World never prints.",
+        "src": "claude-sonnet-5-5/03.wav"
+      },
+      {
+        "start": 19.578999999999997,
+        "end": 21.447999999999997,
+        "say": "So put return zero last.",
+        "src": "claude-sonnet-5-5/04.wav"
+      },
+      {
+        "start": 21.847999999999995,
+        "end": 26.060999999999996,
+        "say": "Then every line above it has already run, which is why it is a good habit.",
+        "src": "claude-sonnet-5-5/05.wav"
+      },
+      {
+        "start": 26.460999999999995,
+        "end": 30.429999999999996,
+        "say": "Your screen already does this, with return zero as the last line.",
+        "src": "claude-sonnet-5-5/06.wav"
+      },
+      {
+        "start": 30.829999999999995,
+        "end": 33.40299999999999,
+        "say": "He said iostream gives input and output.",
+        "src": "claude-sonnet-5-5/07.wav"
+      },
+      {
+        "start": 33.80299999999999,
+        "end": 37.01399999999999,
+        "say": "The screen now shows cmath, which is for math tools.",
+        "src": "claude-sonnet-5-5/08.wav"
+      },
+      {
+        "start": 37.41399999999999,
+        "end": 41.79799999999999,
+        "say": "One thing looks missing: this code uses cout, which needs iostream.",
+        "src": "claude-sonnet-5-5/09.wav"
+      },
+      {
+        "start": 42.197999999999986,
+        "end": 45.960999999999984,
+        "say": "With only cmath, it may not compile, so add iostream back.",
+        "src": "claude-sonnet-5-5/10.wav"
+      }
+    ],
+    "pageStarts": [
+      3.1999999999999997,
+      26.610999999999994
+    ],
+    "onHits": []
+  },
+  "snapshots": [
+    14.268299999999995,
+    26.158549999999995,
+    47.51099999999999
+  ],
+  "errors": []
+}

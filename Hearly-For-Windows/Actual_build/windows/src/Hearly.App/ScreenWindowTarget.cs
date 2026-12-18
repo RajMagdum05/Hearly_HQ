@@ -26,11 +26,20 @@ internal sealed record ScreenWindowTarget(nint Handle, AudioSource Owner, uint T
 
     internal bool IsValid() => TryRead(Handle) is { } current && current == this && IsUsable(Handle);
 
+    internal bool BelongsTo(AudioSource source) => SameProcessTree(source, Owner);
+
+    internal string? ReadBrowserCaption()
+    {
+        if (ClassName != "Chrome_WidgetWin_1" && ClassName != "MozillaWindowClass") return null;
+        var title = new StringBuilder(1024);
+        return GetWindowText(Handle, title, title.Capacity) > 0 ? title.ToString() : "";
+    }
+
     internal static ScreenWindowTarget? Read(nint window) =>
         TryRead(window) is { } target && IsUsable(window) ? target : null;
 
     internal static ScreenWindowResolution ResolveAutomatic(
-        AudioSource playingSource, CaptureApp approvedApp)
+        AudioSource playingSource, CaptureApp approvedApp, bool verifyKnownBrowserTab = false)
     {
         if (!HasInteractiveDesktop() || CaptureAppInventory.Resolve(playingSource) is not { } currentApp ||
             !string.Equals(currentApp.Id, approvedApp.Id, StringComparison.OrdinalIgnoreCase))
@@ -52,7 +61,16 @@ internal sealed record ScreenWindowTarget(nint Handle, AudioSource Owner, uint T
         if (candidates.Count == 0) return new(ScreenWindowStatus.WindowUnavailable, null);
 
         bool usesTabEvidence = candidates.Count > 1;
-        var selected = usesTabEvidence ? BrowserScreenTabs.FindPlayingWindow(candidates) : candidates[0];
+        var selected = usesTabEvidence ? BrowserScreenTabs.FindPlayingWindow(candidates, out _) : candidates[0];
+        if (!usesTabEvidence && verifyKnownBrowserTab && selected?.ClassName == "Chrome_WidgetWin_1")
+        {
+            var playing = BrowserScreenTabs.FindPlayingWindow(candidates, out var sawPlayback);
+            if (sawPlayback)
+            {
+                selected = playing;
+                usesTabEvidence = true;
+            }
+        }
         if (selected is null) return new(ScreenWindowStatus.WindowAmbiguous, null);
         if (!selected.IsValid()) return new(ScreenWindowStatus.WindowUnavailable, null);
         return new(ScreenWindowStatus.Ready, selected, usesTabEvidence);
@@ -149,6 +167,7 @@ internal sealed record ScreenWindowTarget(nint Handle, AudioSource Owner, uint T
     [DllImport("user32.dll")] private static extern nint GetWindow(nint window, uint direction);
     [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(nint window, out uint process);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetClassName(nint window, StringBuilder name, int length);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetWindowText(nint window, StringBuilder text, int capacity);
     [DllImport("user32.dll")] private static extern bool IsWindowVisible(nint window);
     [DllImport("user32.dll")] private static extern bool IsIconic(nint window);
     [DllImport("user32.dll")] private static extern bool GetClientRect(nint window, out Rect rect);

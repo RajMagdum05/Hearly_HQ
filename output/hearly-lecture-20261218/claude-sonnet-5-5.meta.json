@@ -1,0 +1,38 @@
+{
+  "model": "claude-sonnet-5-5",
+  "exit_code": 0,
+  "wall_ms": 19404,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 7768,
+    "cache_read_input_tokens": 3058,
+    "output_tokens": 2385,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7768,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 2385,
+      "cacheReadInputTokens": 3058,
+      "cacheCreationInputTokens": 7768,
+      "webSearchRequests": 0,
+      "costUSD": 0.0435838,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000
+    }
+  },
+  "is_error": false,
+  "cost_usd": 0.0435838,
+  "parsed": true
+}

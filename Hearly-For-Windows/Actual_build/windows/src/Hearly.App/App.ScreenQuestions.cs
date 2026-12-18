@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
 using System.Text.Json;
@@ -31,31 +32,45 @@ public partial class App
     private sealed record PreviousQuestion(string Topic, Guid Session, string? App);
     private PreviousQuestion? _previousQuestion;
 
-    private async void BeginScreenQuestion(string question, bool current, QuestionContext? context)
+    private async void BeginScreenQuestion(string question, bool explicitScreen, QuestionInput input)
     {
         CancelScreenQuestion();
         using var operation = new CancellationTokenSource();
         _screenQuestion = operation;
         _demo.Cancel();
-        _panel?.OpenQuestionComposer(context, focus: false);
+        _panel?.OpenQuestionComposer(input.Foreground, focus: false);
         _panel?.SetVoiceMode(false);
         _panel?.SetQuestionStatus(QuestionUiState.Thinking, "Preparing your answer.");
         _pushToTalk?.SetCancelEnabled(true);
         var frames = new List<ScreenModelImage>();
         try
         {
-            WindowFrame? explicitFrame = current ? await CaptureExplicitScreenAsync(context, operation.Token) : null;
-            if (explicitFrame is not null) frames.Add(new(explicitFrame, true));
+            var models = _questionModels ?? new ScreenQuestionModels(ScreenQuestionHttp, ApiCredentials.Get("OPENAI_API_KEY"));
+            var currentPath = CurrentQuestionEvidence.Route(question, explicitScreen, input.Monitor is not null || input.AmbiguousPlayback);
+            CurrentQuestionEvidence? current = null;
             var previous = QuestionRetrieval.NeedsSubject(question) ? _previousQuestion : null;
             _previousQuestion = null;
-            if (!current && QuestionRetrieval.NeedsSubject(question) && previous is null)
+            if (currentPath is null && QuestionRetrieval.NeedsSubject(question) && previous is null)
             {
                 ShowScreenReply(question, "What would you like me to explain? You can name a topic, an earlier moment, or the current screen.");
                 return;
             }
-            var retrieved = current ? new QuestionEvidence(EvidencePath.ScreenshotAndTranscript,
-                    await ReadCurrentScreenTranscriptAsync(explicitFrame, operation.Token))
-                : await RetrieveQuestionAsync(previous?.Topic ?? question, context, operation.Token, previous);
+            QuestionEvidence retrieved;
+            if (currentPath is { } path)
+            {
+                current = await ReadCurrentQuestionAsync(question, path, explicitScreen, input, models.Configured, operation.Token);
+                if (current.Screenshot.Image is { } image) frames.Add(image);
+                var context = ScreenEvidence.Missing(input.Cutoff) with
+                {
+                    AppId = current.Source?.AppId ?? "",
+                    CaptureSessionId = current.Source?.SessionId ?? Guid.Empty,
+                    Transcript = current.Transcript.Spans
+                };
+                retrieved = new(path, context, current.Transcript.State == "ambiguous" ?
+                    "Which lecture or meeting did you mean? Select its source and ask again." : null);
+                WakeLog.Write($"current evidence request={input.Id:N} readyMs={Stopwatch.GetElapsedTime(input.Began).TotalMilliseconds:F0} transcript={current.Transcript.State} screenshot={current.Screenshot.State} spans={current.Transcript.Spans.Length} imageBytes={current.Screenshot.Image?.PreparedPng?.Length ?? 0}");
+            }
+            else retrieved = await RetrieveQuestionAsync(previous?.Topic ?? question, input.Foreground, operation.Token, previous);
             var evidence = retrieved.Sources;
             operation.Token.ThrowIfCancellationRequested();
             if (retrieved.Clarification is { } message)
@@ -63,15 +78,15 @@ public partial class App
                 ShowScreenReply(question, message);
                 return;
             }
-            if (current && explicitFrame is null && evidence.Transcript.Count == 0)
+            var currentGap = current is null ? null : DescribeCurrentGap(current);
+            if (current is not null && frames.Count == 0 && evidence.Transcript.Count == 0)
             {
-                ShowScreenReply(question, "Screen context is unavailable for the window you asked about.");
+                ShowScreenReply(question, currentGap ?? "No current source evidence is available for this question.");
                 return;
             }
 
             bool upload = _settings.AllowVisualUploads;
-            var models = _questionModels ?? new ScreenQuestionModels(ScreenQuestionHttp, ApiCredentials.Get("OPENAI_API_KEY"));
-            if (!current && upload && models.Configured)
+            if (current is null && upload && models.Configured)
             {
                 foreach (var selected in evidence.Frames)
                 {
@@ -91,28 +106,33 @@ public partial class App
             }
             upload = _settings.AllowVisualUploads;
 
-            string? gap = retrieved.Path != EvidencePath.ScreenshotAndTranscript ? null : !current && evidence.VisualState == VisualEvidenceState.ImageExpired ? "The historical images have expired." :
+            string? gap = current is not null ? currentGap : retrieved.Path != EvidencePath.ScreenshotAndTranscript ? null : evidence.VisualState == VisualEvidenceState.ImageExpired ? "The historical images have expired." :
                 !upload ? "Image uploads are off in Privacy settings." :
                 !models.Configured ? "The Sol answer provider is unavailable." :
                 frames.Count == 0 ? "Screen context is unavailable for this question." : null;
             if (!upload || !models.Configured)
             {
-                foreach (var image in frames) image.Frame.Dispose();
+                foreach (var image in frames) image.Dispose();
                 frames.Clear();
+                if (current?.Screenshot.Image is not null)
+                {
+                    current = current with { Screenshot = new("unavailable", upload ? "provider_unavailable" : "blocked") };
+                    gap = DescribeCurrentGap(current);
+                }
             }
 
-            if (evidence.AppId.Length > 0 && _capturePermissions?.Allows(evidence.AppId) != true)
+            if (current is null && evidence.AppId.Length > 0 && _capturePermissions?.Allows(evidence.AppId) != true)
             {
                 ShowScreenReply(question, "Capture permission for that source has changed.");
                 return;
             }
             string? answer = await models.AnswerAsync(question, frames, evidence.Transcript, evidence.ScreenText,
-                operation.Token, retrieved.Path == EvidencePath.QuestionOnly, previous?.Topic);
+                operation.Token, retrieved.Path == EvidencePath.QuestionOnly, previous?.Topic, current);
             if (operation.IsCancellationRequested || !ReferenceEquals(_screenQuestion, operation)) return;
             if (string.IsNullOrWhiteSpace(answer) && evidence.Transcript.Count > 0)
                 answer = "Retrieved transcript excerpts:" + Environment.NewLine + string.Join(Environment.NewLine,
                     evidence.Transcript.Select(row => $"[{row.StartUtc.ToLocalTime():HH:mm:ss}] {row.Text}"));
-            if (!current && !string.IsNullOrWhiteSpace(answer))
+            if (!explicitScreen && !string.IsNullOrWhiteSpace(answer))
                 _previousQuestion = new(previous?.Topic ?? question, evidence.CaptureSessionId, evidence.AppId);
             ShowScreenReply(question, gap is null ? answer ?? "An answer model is unavailable for this question." :
                 string.IsNullOrWhiteSpace(answer) ? gap : gap + Environment.NewLine + Environment.NewLine + answer);
@@ -129,7 +149,7 @@ public partial class App
         }
         finally
         {
-            foreach (var image in frames) image.Frame.Dispose();
+            foreach (var image in frames) image.Dispose();
             if (ReferenceEquals(_screenQuestion, operation))
             {
                 _screenQuestion = null;
@@ -138,25 +158,24 @@ public partial class App
         }
     }
 
-    private async Task<ScreenEvidence> ReadCurrentScreenTranscriptAsync(WindowFrame? frame, CancellationToken token)
+    private static string? DescribeCurrentGap(CurrentQuestionEvidence evidence)
     {
-        var now = ScreenExpiryNow();
-        var empty = ScreenEvidence.Missing(now);
-        if (frame is null || !_screenFrameVerified || _screenWindowTarget != frame.Target ||
-            _screenAudioMonitor is not { } monitor || !IsCurrentScreenSource(monitor, frame.Target.App.Id))
-            return empty;
-
-        var session = monitor.CaptureSessionId;
-        var app = frame.Target.App.Id;
-        var moment = frame.CapturedAt;
-        var transcript = await Task.Run(() => _transcriptStore.ReadRecent(token)
-            .Where(row => row.CaptureSessionId == session && string.Equals(row.CaptureAppId, app, StringComparison.OrdinalIgnoreCase)
-                && row.EndUtc <= moment && row.EndUtc >= moment.AddSeconds(-45) && row.ExpiresUtc > now)
-            .OrderByDescending(row => row.EndUtc).Take(8).OrderBy(row => row.StartUtc).ToArray(), token);
-        if (transcript.Length == 0 || !_screenFrameVerified || _screenWindowTarget != frame.Target ||
-            !IsCurrentScreenSource(monitor, app))
-            return empty;
-        return empty with { Moment = moment, AppId = app, CaptureSessionId = session, Transcript = transcript };
+        var screen = evidence.Screenshot.Reason switch
+        {
+            "blocked" => "Image uploads are off or the current screen is unavailable under capture settings.",
+            "provider_unavailable" => "The answer provider is unavailable.",
+            "ambiguous_source" => "Hearly couldn't identify a single current source window. Select the window and try again.",
+            null => null,
+            _ => "Hearly couldn't use the current screen."
+        };
+        var speech = evidence.Transcript.Reason switch
+        {
+            "asr_pending" => "The recent transcript is still catching up.",
+            "coverage_gap" => "Some recent speech is missing from the transcript.",
+            "no_speech" or "no_session" when evidence.Screenshot.Image is null => "No recent transcript is available.",
+            _ => null
+        };
+        return screen is null ? speech : speech is null ? screen : $"{screen} {speech}";
     }
 
     private void ShowScreenReply(string question, string reply)
